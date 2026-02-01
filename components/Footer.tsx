@@ -15,8 +15,9 @@ const Footer: React.FC = () => {
                 MAISON <span className="text-sm italic text-maison-cream/40">de</span> MS
               </span>
               <p className="text-sm font-light leading-relaxed text-maison-cream/50 max-w-xs mb-10">
-                 Definisanje standarda luksuzne ljepote kroz nauku, prirodu i umjetnost. 
-                 Dizajnirano u Banja Luci, stvoreno za svijet.
+                 Redefinišemo luksuznu lepotu, spajajući avangardnu nauku sa najfinijim darovima prirode. 
+                 Svaki naš proizvod je oda umetnosti življenja, kreiran da inspiriše. 
+                 Koncipirano u srcu Banja Luke, stvoreno za istančane poznavaoce širom sveta.
               </p>
               <div className="flex gap-4">
                  {['Instagram', 'WeChat', 'LinkedIn'].map(social => (
@@ -52,7 +53,7 @@ const Footer: React.FC = () => {
            {/* Newsletter */}
            <div className="lg:col-span-4">
               <h4 className="text-maison-gold text-[10px] uppercase tracking-ultra mb-8 font-medium">Le Cercle Privé</h4>
-              <p className="text-xs text-maison-cream/40 mb-8 font-light leading-relaxed">Pridružite se našem unutrašnjem krugu za ekskluzivni pristup privatnim alokacijama, događajima i ranim izdanjima.</p>
+              <p className="text-xs text-maison-cream/40 mb-8 font-light leading-relaxed">Postanite deo Le Cercle Privé. Očekuju vas ekskluzivne premijere, personalizovane konsultacije i pristup našim najčuvanijim kreacijama. Vaša pozivnica u svet istinskog luksuza.</p>
               <div className="relative group max-w-md">
                  <input 
                     type="email" 
