@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bs" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Maison de MS - Ultra-luksuzna njega kože prožeta 24k zlatom i rijetkim biljkama. Doživite alkemiju vječne blistavosti. Banja Luka." />
+    <title>Maison de MS | Haute Cosmétique Banja Luka</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'maison-dark': '#0F0A08',     /* Deep Espresso/Black-Brown */
+              'maison-charcoal': '#1C120F', /* Rich Mahogany */
+              'maison-gold': '#E6C68B',     /* Luminous Champagne Gold */
+              'maison-gold-dim': '#9C7A48', /* Antique Bronze */
+              'maison-amber': '#D48C45',    /* Glowing Amber (Reference Highlight) */
+              'maison-cream': '#F7F2EA',    /* Warm Silk */
+              'maison-stone': '#A89F91',    /* Warm Grey */
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'serif'],
+              sans: ['"Montserrat"', 'sans-serif'],
+            },
+            letterSpacing: {
+              'tightest': '-0.05em',
+              'widest': '0.15em',
+              'ultra': '0.25em',
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              'blob': 'blob 20s infinite alternate',
+              'float': 'float 6s ease-in-out infinite',
+              'shimmer': 'shimmer 3s linear infinite',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              blob: {
+                '0%': { transform: 'translate(0, 0) scale(1)' },
+                '100%': { transform: 'translate(30px, -30px) scale(1.1)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '200% 0' },
+                '100%': { backgroundPosition: '-200% 0' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Base Resets */
+      ::-webkit-scrollbar {
+        width: 0px; 
+        background: transparent; 
+      }
+      
+      body {
+        background-color: #0F0A08; /* Deep Warm Base */
+        color: #F7F2EA;
+        cursor: none;
+      }
+
+      /* Custom Cursor */
+      .cursor-dot {
+        width: 4px;
+        height: 4px;
+        background-color: #E6C68B;
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+      }
+      
+      .cursor-ring {
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(230, 198, 139, 0.4);
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9998;
+        pointer-events: none;
+        transition: width 0.3s, height 0.3s, background-color 0.3s;
+      }
+
+      body:has(a:hover) .cursor-ring,
+      body:has(button:hover) .cursor-ring {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(230, 198, 139, 0.05);
+        border-color: #E6C68B;
+      }
+
+      /* Reveal Animation Utility */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 1s ease-out, transform 1s ease-out;
+      }
+      .reveal-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased selection:bg-maison-gold/30 selection:text-white">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

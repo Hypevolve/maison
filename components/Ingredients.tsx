@@ -1,0 +1,130 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+
+const ingredients = [
+  {
+    id: "01",
+    name: "Koloidno Zlato",
+    scientific: "Aurum Metallicum",
+    desc: "Suspenzija submikrometarskih čestica zlata koja djeluje kao bioprovodnik. Poboljšava apsorpciju aktivnih sastojaka dok stimuliše ćelijsko disanje, rezultirajući trenutnom, unutrašnjom blistavošću.",
+    origin: "Laboratorija Švicarskih Alpa",
+    image: "https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=1974&auto=format&fit=crop"
+  },
+  {
+    id: "02",
+    name: "Crna Orhideja",
+    scientific: "Cycnoches Cooperi",
+    desc: "Ubrana na vrhuncu cvata u peruanskim Andama, ovaj rijetki adaptogen inhibira slobodne radikale i reguliše imunitet kože. Stvara zaštitni štit protiv faktora starenja iz okoline.",
+    origin: "Visoravni Anda",
+    image: "https://images.unsplash.com/photo-1566927467984-6332be7377d0?q=80&w=1974&auto=format&fit=crop"
+  },
+  {
+    id: "03",
+    name: "Matična Mliječ",
+    scientific: "Apis Mellifera",
+    desc: "Ekskluzivna hrana Matice pčele. Bogata aminokiselinama i lipidima, oponaša prirodnu barijeru vlage kože kako bi popravila teksturu i poboljšala elastičnost za oblikovanu, mladoliku konturu.",
+    origin: "Francuski Pčelinjaci",
+    image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?q=80&w=1974&auto=format&fit=crop"
+  }
+];
+
+const Ingredients: React.FC = () => {
+  return (
+    <section id="ingredients" className="relative py-32 md:py-48 bg-[#0F0A08] overflow-hidden">
+      
+      {/* Background Atmosphere */}
+      <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-maison-gold/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-20"></div>
+      <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-maison-amber/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-10"></div>
+
+      <div className="max-w-[1800px] mx-auto px-6 md:px-12 relative z-10">
+        
+        {/* Section Header */}
+        <div className="text-center mb-32 md:mb-48 reveal-section">
+          <span className="text-maison-gold text-[10px] tracking-ultra uppercase mb-8 inline-block flex items-center justify-center gap-4">
+            <span className="w-8 h-[1px] bg-maison-gold/40"></span>
+            Alkemija
+            <span className="w-8 h-[1px] bg-maison-gold/40"></span>
+          </span>
+          <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-maison-cream font-light">
+            Aktivni Elementi
+          </h2>
+        </div>
+
+        {/* Editorial Layout */}
+        <div className="flex flex-col gap-32 md:gap-48">
+          {ingredients.map((item, idx) => (
+            <div 
+              key={item.id} 
+              className={`relative flex flex-col lg:flex-row items-center w-full reveal-section ${
+                idx % 2 === 1 ? 'lg:flex-row-reverse' : ''
+              }`}
+            >
+               
+               {/* Image Area - Cinematic & Large */}
+               <div className="w-full lg:w-[60%] relative group">
+                  <div className="aspect-[4/5] md:aspect-[16/9] lg:aspect-[4/3] overflow-hidden relative border border-white/5">
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      className="w-full h-full object-cover transition-transform duration-[2s] ease-in-out group-hover:scale-105 saturate-[0.6] group-hover:saturate-100"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-50"></div>
+                  </div>
+                  
+                  {/* Decorative Border Line */}
+                  <div className={`absolute top-8 bottom-8 w-[1px] bg-maison-gold/20 hidden lg:block ${
+                     idx % 2 === 1 ? '-left-12' : '-right-12'
+                  }`}></div>
+               </div>
+
+               {/* Content Area - Overlapping Glass Card */}
+               <div className={`w-full lg:w-[50%] relative z-10 mt-[-4rem] lg:mt-0 ${
+                  idx % 2 === 1 ? 'lg:-mr-24 lg:pl-0' : 'lg:-ml-24 lg:pr-0'
+               }`}>
+                  <div className="bg-[#15100E]/95 backdrop-blur-xl border border-maison-gold/10 p-8 md:p-16 lg:p-20 shadow-[0_30px_60px_rgba(0,0,0,0.5)] relative overflow-hidden group/card hover:border-maison-gold/30 transition-colors duration-500">
+                     
+                     {/* Background Number */}
+                     <span className="absolute -top-10 right-0 text-[10rem] md:text-[12rem] leading-none font-serif text-maison-cream/5 select-none pointer-events-none group-hover/card:text-maison-gold/5 transition-colors duration-700">
+                        {item.id}
+                     </span>
+
+                     {/* Content */}
+                     <div className="relative z-10">
+                        <span className="text-maison-gold text-[9px] uppercase tracking-ultra mb-6 block font-sans">
+                           {item.scientific}
+                        </span>
+                        
+                        <h3 className="font-serif text-4xl md:text-5xl lg:text-6xl text-maison-cream mb-8 italic">
+                           {item.name}
+                        </h3>
+
+                        <p className="text-maison-cream/70 font-light text-sm md:text-base leading-relaxed mb-10 text-justify">
+                           {item.desc}
+                        </p>
+
+                        <div className="pt-8 border-t border-maison-gold/10 flex justify-between items-center">
+                           <span className="text-[10px] uppercase tracking-widest text-maison-stone">
+                              Porijeklo: <span className="text-maison-cream">{item.origin}</span>
+                           </span>
+                           <button className="w-10 h-10 rounded-full border border-maison-gold/20 flex items-center justify-center text-maison-gold hover:bg-maison-gold hover:text-[#0F0A08] transition-all duration-500">
+                              <ArrowRight size={14} />
+                           </button>
+                        </div>
+                     </div>
+
+                  </div>
+               </div>
+
+            </div>
+          ))}
+        </div>
+
+        {/* Footer Line */}
+        <div className="mt-32 w-full h-[1px] bg-gradient-to-r from-transparent via-maison-gold/20 to-transparent"></div>
+
+      </div>
+    </section>
+  );
+};
+
+export default Ingredients;
