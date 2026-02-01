@@ -25,6 +25,9 @@ const BrandStory: React.FC = () => {
                      <img
                         src={FOUNDER_IMAGE}
                         alt="Marina Ševkušić"
+                        width="600"
+                        height="800"
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-[2s] hover:scale-105"
                      />
                      {/* Cinematic Overlay to blend with dark background */}

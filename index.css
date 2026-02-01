@@ -1,5 +1,77 @@
+@import "tailwindcss";
 
-html.lenis, html.lenis body {
+@theme {
+  /* Colors */
+  --color-maison-dark: #0F0A08;
+  --color-maison-charcoal: #1C120F;
+  --color-maison-gold: #E6C68B;
+  --color-maison-gold-dim: #9C7A48;
+  --color-maison-amber: #D48C45;
+  --color-maison-cream: #F7F2EA;
+  --color-maison-stone: #A89F91;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+
+  /* Letter Spacing */
+  --tracking-tightest: -0.05em;
+  --tracking-widest: 0.15em;
+  --tracking-ultra: 0.25em;
+
+  /* Animations */
+  --animate-fade-in-up: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-blob: blob 20s infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blob {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+      transform: translate(30px, -30px) scale(1.1);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+html.lenis,
+html.lenis body {
   height: auto;
 }
 

@@ -17,6 +17,9 @@ const Hero: React.FC = () => {
         <img
           src="https://i.postimg.cc/jdqcSFGs/Hero-Image-MS.jpg"
           alt="Maison Atmosphere"
+          width="1920"
+          height="1080"
+          fetchPriority="high"
           className="w-full h-full object-cover opacity-60 will-change-transform scale-105"
           style={{ transform: `scale(${1.05 + scrollY * 0.0002}) translateY(${scrollY * 0.1}px)` }}
         />
