@@ -1,0 +1,53 @@
+import React, { createContext, useContext, useEffect, useRef, ReactNode, useState } from 'react';
+import Lenis from 'lenis';
+
+interface LenisContextValue {
+    lenis: Lenis | null;
+}
+
+const LenisContext = createContext<LenisContextValue>({ lenis: null });
+
+export const useLenis = () => useContext(LenisContext);
+
+interface LenisProviderProps {
+    children: ReactNode;
+}
+
+export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
+    const [lenis, setLenis] = useState<Lenis | null>(null);
+    const rafRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        const lenisInstance = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+        });
+
+        setLenis(lenisInstance);
+
+        function raf(time: number) {
+            lenisInstance.raf(time);
+            rafRef.current = requestAnimationFrame(raf);
+        }
+
+        rafRef.current = requestAnimationFrame(raf);
+
+        return () => {
+            if (rafRef.current) {
+                cancelAnimationFrame(rafRef.current);
+            }
+            lenisInstance.destroy();
+        };
+    }, []);
+
+    return (
+        <LenisContext.Provider value={{ lenis }}>
+            {children}
+        </LenisContext.Provider>
+    );
+};

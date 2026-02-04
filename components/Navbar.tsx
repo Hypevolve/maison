@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, ShoppingBag } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_ITEMS } from '../constants';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,36 +16,42 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const getHref = (href: string) => {
+    if (href.startsWith('#')) {
+      return location.pathname === '/' ? href : `/${href}`;
+    }
+    return href;
+  };
+
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isScrolled
-            ? 'py-4 bg-maison-dark/80 backdrop-blur-md'
-            : 'py-8 md:py-12 bg-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isScrolled
+          ? 'py-4 bg-maison-dark/80 backdrop-blur-md'
+          : 'py-8 md:py-12 bg-transparent'
+          }`}
       >
         <div className="max-w-[1800px] mx-auto px-6 md:px-12 flex justify-between items-center">
-          
+
           {/* Menu Trigger */}
-          <button 
+          <button
             onClick={() => setIsMenuOpen(true)}
             className="group flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors"
           >
             <div className="flex flex-col space-y-1.5 w-6">
-               <span className="w-full h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-75"></span>
-               <span className="w-3/4 h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-100"></span>
+              <span className="w-full h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-75"></span>
+              <span className="w-3/4 h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-100"></span>
             </div>
             <span className="hidden md:inline-block text-[10px] uppercase tracking-ultra font-medium">Meni</span>
           </button>
 
           {/* Brand Logo - Centered */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-            <a href="#" className="block group">
+            <Link to="/" className="block group">
               <span className="font-serif text-2xl md:text-3xl tracking-[0.15em] text-maison-cream group-hover:text-maison-gold transition-colors duration-500">
                 MAISON <span className="text-sm italic font-light text-maison-gold">de</span> MS
               </span>
-            </a>
+            </Link>
           </div>
 
           {/* Cart */}
@@ -56,12 +64,11 @@ const Navbar: React.FC = () => {
       </nav>
 
       {/* Full Screen Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-[#0F0C0A] z-[60] flex flex-col justify-center items-center transition-all duration-1000 cubic-bezier(0.77, 0, 0.175, 1) ${
-          isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
-        }`}
+      <div
+        className={`fixed inset-0 bg-[#0F0C0A] z-[60] flex flex-col justify-center items-center transition-all duration-1000 cubic-bezier(0.77, 0, 0.175, 1) ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+          }`}
       >
-        <button 
+        <button
           onClick={() => setIsMenuOpen(false)}
           className="absolute top-8 right-8 md:top-12 md:right-12 text-maison-cream hover:text-maison-gold transition-colors"
         >
@@ -71,19 +78,19 @@ const Navbar: React.FC = () => {
         <ul className="text-center space-y-8">
           {NAVIGATION_ITEMS.map((item, idx) => (
             <li key={item.label} className={`overflow-hidden transition-all duration-700 delay-${idx * 100} ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-              <a 
-                href={item.href} 
+              <Link
+                to={getHref(item.href)}
                 onClick={() => setIsMenuOpen(false)}
                 className="font-serif text-5xl md:text-7xl text-maison-cream hover:text-maison-gold hover:italic transition-all duration-500 block"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        
+
         <div className="absolute bottom-12 text-maison-stone text-[10px] uppercase tracking-widest">
-           Banja Luka • Osn. 2026
+          Banja Luka • Osn. 2026
         </div>
       </div>
     </>

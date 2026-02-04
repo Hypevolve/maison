@@ -4,6 +4,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Kolekcija', href: '#collection' },
   { label: 'Naša Priča', href: '#story' },
   { label: 'Sastojci', href: '#ingredients' },
+  { label: 'Journal', href: '/journal' },
   { label: 'Privatni Klijent', href: '#footer' },
 ];
 
