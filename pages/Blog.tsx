@@ -162,6 +162,10 @@ export const Blog = () => {
                                         <img
                                             src={post.image_url}
                                             alt={post.title}
+                                            loading="lazy"
+                                            decoding="async"
+                                            width="800"
+                                            height="450"
                                             className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
                                         />
                                     ) : (

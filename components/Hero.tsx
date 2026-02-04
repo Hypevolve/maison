@@ -1,11 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
+  const ticking = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      if (!ticking.current) {
+        window.requestAnimationFrame(() => {
+          setScrollY(window.scrollY);
+          ticking.current = false;
+        });
+        ticking.current = true;
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -15,10 +24,10 @@ const Hero: React.FC = () => {
       {/* Background with Parallax */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://i.postimg.cc/jdqcSFGs/Hero-Image-MS.jpg"
+          src="/images/hero.webp"
           alt="Maison Atmosphere"
-          width="1920"
-          height="1080"
+          width="1280"
+          height="975"
           fetchPriority="high"
           className="w-full h-full object-cover opacity-60 will-change-transform scale-105"
           style={{ transform: `scale(${1.05 + scrollY * 0.0002}) translateY(${scrollY * 0.1}px)` }}

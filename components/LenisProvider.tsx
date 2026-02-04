@@ -37,10 +37,21 @@ export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
 
         rafRef.current = requestAnimationFrame(raf);
 
+        // Pause Lenis when tab is hidden to save battery/CPU
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                lenisInstance.stop();
+            } else {
+                lenisInstance.start();
+            }
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
         return () => {
             if (rafRef.current) {
                 cancelAnimationFrame(rafRef.current);
             }
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
             lenisInstance.destroy();
         };
     }, []);
