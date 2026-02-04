@@ -24,6 +24,9 @@ import { Home } from './pages/Home';
 import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
 
+// Lazy load debug dashboard to not bloat main bundle
+const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
+
 import CustomCursor from './components/CustomCursor';
 
 function App() {
@@ -46,6 +49,9 @@ function App() {
           <Route path="content/new" element={<PostEditor />} />
           <Route path="content/edit/:id" element={<PostEditor />} />
         </Route>
+
+        {/* Hidden Debug Route */}
+        <Route path="/admin/debug" element={<React.Suspense fallback={<div>Loading...</div>}><DebugDashboard /></React.Suspense>} />
       </Routes>
     </AuthProvider>
   );

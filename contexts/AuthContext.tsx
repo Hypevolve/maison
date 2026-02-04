@@ -35,8 +35,27 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                     console.log('[AuthContext] Fetching profile for user:', session.user.id);
                     await fetchProfile(session.user.id);
                 }
-            } catch (error) {
+            } catch (error: any) {
                 console.error('[AuthContext] Error initializing auth:', error);
+
+                // AUTO-RECOVERY LOGIC
+                // If we get an AbortError, it means the browser is blocking requests (Service Worker or Cache issue).
+                // We attempt to auto-nuke session storage and reload ONCE to fix it.
+                if (error.message?.includes('AbortError') || error.message?.includes('signal is aborted')) {
+                    const hasRetried = sessionStorage.getItem('maison_auth_retry');
+                    if (!hasRetried) {
+                        console.warn('⚠️ DETECTED CONNECTION BLOCK. INITIATING AUTO-RECOVERY...');
+                        sessionStorage.setItem('maison_auth_retry', 'true');
+
+                        // Dynamically import nuker to avoid circular deps if any
+                        import('../utils/nuker').then(({ nuker }) => {
+                            nuker(false); // false = don't confirm, just do it
+                        });
+                        return;
+                    } else {
+                        console.error('❌ Auto-recovery failed. Manual reset required.');
+                    }
+                }
             } finally {
                 setIsLoading(false);
                 console.log('[AuthContext] Loading complete');
