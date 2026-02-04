@@ -29,15 +29,15 @@ const ProductShowcase: React.FC = () => {
 
                         {/* Image Container */}
                         <div className={`w-full relative z-10 reveal-section delay-100 mb-12 lg:mb-0 ${index % 2 === 0
-                              ? 'lg:col-span-8 lg:col-start-1 lg:row-start-1'
-                              : 'lg:col-span-8 lg:col-start-5 lg:row-start-1'
+                           ? 'lg:col-span-8 lg:col-start-1 lg:row-start-1'
+                           : 'lg:col-span-8 lg:col-start-5 lg:row-start-1'
                            }`}>
                            <div className="relative aspect-[3/4] md:aspect-[16/10] overflow-hidden shadow-2xl w-full border border-white/5">
                               <img
                                  src={product.image}
                                  alt={product.name}
-                                 width="600"
-                                 height="800"
+                                 width="854"
+                                 height="480"
                                  loading="lazy"
                                  className="w-full h-full object-cover transition-all duration-[2s] ease-in-out group-hover:scale-110 group-hover:grayscale-0 grayscale-[20%]"
                               />
@@ -48,8 +48,8 @@ const ProductShowcase: React.FC = () => {
 
                         {/* Content Card - Floating Glass */}
                         <div className={`w-full relative z-20 reveal-section delay-200 ${index % 2 === 0
-                              ? 'lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-32 lg:-ml-16'
-                              : 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-32 lg:-mr-16'
+                           ? 'lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-32 lg:-ml-16'
+                           : 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-32 lg:-mr-16'
                            }`}>
                            <div className="backdrop-blur-2xl bg-[#15100E]/90 border border-maison-gold/10 p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
 
