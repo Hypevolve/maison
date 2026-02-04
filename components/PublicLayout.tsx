@@ -25,35 +25,7 @@ const AtmosphericBackground = () => (
     </div>
 );
 
-// Custom Cursor Hook & Component
-const CustomCursor = () => {
-    const dotRef = useRef<HTMLDivElement>(null);
-    const ringRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const onMouseMove = (e: MouseEvent) => {
-            const { clientX, clientY } = e;
-            if (dotRef.current) {
-                dotRef.current.style.transform = `translate(${clientX}px, ${clientY}px) translate(-50%, -50%)`;
-            }
-            if (ringRef.current) {
-                // Subtle delay for the ring to create a "fluid" feel
-                ringRef.current.animate({
-                    transform: `translate(${clientX}px, ${clientY}px) translate(-50%, -50%)`
-                }, { duration: 500, fill: "forwards" });
-            }
-        };
-        window.addEventListener('mousemove', onMouseMove);
-        return () => window.removeEventListener('mousemove', onMouseMove);
-    }, []);
-
-    return (
-        <>
-            <div ref={dotRef} className="cursor-dot hidden md:block" />
-            <div ref={ringRef} className="cursor-ring hidden md:block" />
-        </>
-    );
-};
 
 // Intersection Observer Hook for Scroll Reveals
 const useScrollObserver = () => {
@@ -87,7 +59,6 @@ export const PublicLayout = () => {
         <LenisProvider>
             <ScrollToTop />
             <div className="relative min-h-screen text-maison-cream">
-                <CustomCursor />
                 <AtmosphericBackground />
 
                 <div className="relative z-10">

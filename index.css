@@ -71,6 +71,20 @@
   }
 }
 
+/* Scroll Reveal Utilities */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lenis Smooth Scroll */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -88,6 +102,27 @@ html.lenis body {
   overflow: hidden;
 }
 
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
+
+/* Custom Cursor Styles */
+@layer utilities {
+  .cursor-dot {
+    @apply fixed top-0 left-0 w-2 h-2 bg-maison-gold rounded-full pointer-events-none z-[9999] mix-blend-difference;
+  }
+
+  .cursor-ring {
+    @apply fixed top-0 left-0 w-8 h-8 border border-maison-gold rounded-full pointer-events-none z-[9998] mix-blend-difference transition-transform duration-100 ease-out;
+  }
+}
+
+/* Hide default cursor on desktop for interactive elements too */
+@media (min-width: 768px) {
+
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: none;
+  }
 }

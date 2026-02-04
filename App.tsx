@@ -24,9 +24,12 @@ import { Home } from './pages/Home';
 import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
 
+import CustomCursor from './components/CustomCursor';
+
 function App() {
   return (
     <AuthProvider>
+      <CustomCursor />
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<PublicLayout />}>

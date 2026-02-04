@@ -81,7 +81,7 @@ const Navbar: React.FC = () => {
               <Link
                 to={getHref(item.href)}
                 onClick={() => setIsMenuOpen(false)}
-                className="font-serif text-5xl md:text-7xl text-maison-cream hover:text-maison-gold hover:italic transition-all duration-500 block"
+                className="font-serif text-4xl md:text-6xl text-maison-cream hover:text-maison-gold hover:italic transition-all duration-500 block py-2"
               >
                 {item.label}
               </Link>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { supabase } from '../../supabaseClient';
 import { useNavigate } from 'react-router-dom';
-import { Lock } from 'lucide-react';
+import { Lock, Loader2, ArrowRight } from 'lucide-react';
 
 export const Login = () => {
     const [email, setEmail] = useState('');
@@ -14,66 +14,132 @@ export const Login = () => {
         e.preventDefault();
         setLoading(true);
         setError(null);
+        console.log('[Login] Attempting login for:', email);
 
-        const { data, error } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        });
+        try {
+            // 1. Sign in
+            const { data: { user }, error: signInError } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            });
 
-        if (error) {
-            setError(error.message);
-        } else {
-            navigate('/admin/content');
+            if (signInError) throw signInError;
+            if (!user) throw new Error('No user returned from login');
+
+            console.log('[Login] Sign in successful. Fetching profile for:', user.id);
+
+            // 2. Explicitly fetch profile to ensure we have the role
+            const { data: profile, error: profileError } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', user.id)
+                .single();
+
+            if (profileError) {
+                console.error('[Login] Profile fetch error:', profileError);
+                throw profileError;
+            }
+
+            console.log('[Login] Profile:', profile);
+
+            if (profile?.role === 'admin') {
+                console.log('[Login] User is admin. Navigating...');
+                setTimeout(() => {
+                    navigate('/admin/content');
+                }, 500);
+            } else {
+                throw new Error('Access denied. Admin privileges required.');
+            }
+
+        } catch (err: any) {
+            console.error('[Login] Error:', err);
+
+            let errorMessage = err.message || 'An error occurred during login';
+
+            if (errorMessage.includes('AbortError') || errorMessage.includes('signal is aborted')) {
+                errorMessage = 'Connection Timeout. Please clear your browser cache/site data to remove stale Service Workers.';
+            } else if (errorMessage.includes('JSON')) {
+                errorMessage = 'Database sync error. Please check your network.';
+            }
+
+            setError(errorMessage);
+            await supabase.auth.signOut();
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <div className="max-w-md w-full p-8 bg-white rounded-xl shadow-lg border border-gray-100">
-                <div className="flex justify-center mb-8">
-                    <div className="w-12 h-12 bg-black text-white rounded-lg flex items-center justify-center">
-                        <Lock className="w-6 h-6" />
+        <div className="min-h-screen flex items-center justify-center bg-maison-dark relative overflow-hidden">
+            {/* Background Ambience */}
+            <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-maison-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-maison-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div className="w-full max-w-md p-8 md:p-12 relative z-10 animate-in fade-in duration-1000 slide-in-from-bottom-4">
+                <div className="text-center mb-16">
+                    <h1 className="font-serif text-5xl md:text-6xl text-maison-cream mb-4 tracking-tight">Maison de MS</h1>
+                    <div className="flex items-center justify-center gap-3">
+                        <div className="h-[1px] w-8 bg-maison-gold/30"></div>
+                        <p className="text-maison-gold font-medium tracking-[0.2em] uppercase text-[10px]">Admin Portal</p>
+                        <div className="h-[1px] w-8 bg-maison-gold/30"></div>
                     </div>
                 </div>
 
-                <h2 className="text-2xl font-bold text-center mb-8">Admin Access</h2>
-
                 {error && (
-                    <div className="mb-4 p-4 bg-red-50 text-red-600 text-sm rounded-lg">
+                    <div className="mb-8 p-4 bg-red-500/10 text-red-200 text-xs tracking-wide border border-red-500/20 backdrop-blur-sm">
+                        <p className="font-medium mb-1">Authentification Failed</p>
                         {error}
                     </div>
                 )}
 
-                <form onSubmit={handleLogin} className="space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <form onSubmit={handleLogin} className="space-y-8">
+                    <div className="group space-y-2">
+                        <label className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Email Address</label>
                         <input
                             type="email"
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all"
+                            className="w-full bg-transparent border-b border-maison-stone/30 py-3 text-maison-cream font-light outline-none focus:border-maison-gold transition-all placeholder:text-maison-stone/20"
+                            placeholder="name@maison.com"
                         />
                     </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div className="group space-y-2">
+                        <label className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Password</label>
                         <input
                             type="password"
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all"
+                            className="w-full bg-transparent border-b border-maison-stone/30 py-3 text-maison-cream font-light outline-none focus:border-maison-gold transition-all placeholder:text-maison-stone/20"
+                            placeholder="••••••••"
                         />
                     </div>
+
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-black text-white py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        className="w-full bg-maison-gold text-maison-dark py-4 mt-8 uppercase tracking-widest text-[11px] font-semibold hover:bg-white transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
                     >
-                        {loading ? 'Signing in...' : 'Sign In'}
+                        {loading ? (
+                            <>
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                <span>Verifying...</span>
+                            </>
+                        ) : (
+                            <>
+                                <span>Enter Dashboard</span>
+                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                            </>
+                        )}
                     </button>
                 </form>
+
+                <div className="mt-16 text-center">
+                    <a href="/" className="text-[10px] text-maison-stone hover:text-maison-gold transition-colors uppercase tracking-widest">
+                        Return to Website
+                    </a>
+                </div>
             </div>
         </div>
     );

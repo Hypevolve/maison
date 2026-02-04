@@ -1,119 +1,121 @@
 import React, { useEffect, useState } from 'react';
-import { supabase } from '@/supabaseClient';
+import { supabase } from '../../../supabaseClient';
 import { Link } from 'react-router-dom';
+import { Plus, Edit2, Trash2, FileText, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
-import { Edit2, Trash2, Plus, FileText } from 'lucide-react';
+import { bs } from 'date-fns/locale';
 
 interface Post {
     id: string;
     title: string;
+    published_at: string;
     is_published: boolean;
-    created_at: string;
-    updated_at: string;
 }
 
 export const PostList = () => {
     const [posts, setPosts] = useState<Post[]>([]);
     const [loading, setLoading] = useState(true);
 
+    const fetchPosts = async () => {
+        const { data, error } = await supabase
+            .from('content')
+            .select('*')
+            .order('published_at', { ascending: false });
+
+        if (error) console.error('Error fetching posts:', error);
+        else setPosts(data || []);
+        setLoading(false);
+    };
+
     useEffect(() => {
         fetchPosts();
     }, []);
 
-    const fetchPosts = async () => {
-        try {
-            const { data, error } = await supabase
-                .from('content')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) throw error;
-            setPosts(data || []);
-        } catch (error) {
-            console.error('Error fetching posts:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const deletePost = async (id: string) => {
-        if (!confirm('Are you sure you want to delete this post?')) return;
-
-        try {
+    const handleDelete = async (id: string) => {
+        if (window.confirm('Jeste li sigurni da želite obrisati ovaj članak?')) {
             const { error } = await supabase
                 .from('content')
                 .delete()
                 .eq('id', id);
 
-            if (error) throw error;
-            fetchPosts();
-        } catch (error) {
-            console.error('Error deleting post:', error);
-            alert('Error deleting post');
+            if (error) alert('Greška pri brisanju: ' + error.message);
+            else fetchPosts();
         }
     };
 
-    if (loading) return <div className="p-8">Loading...</div>;
+    if (loading) {
+        return (
+            <div className="flex h-[50vh] items-center justify-center">
+                <Loader2 className="w-8 h-8 animate-spin text-maison-gold" />
+            </div>
+        );
+    }
 
     return (
-        <div className="max-w-6xl mx-auto p-8">
-            <div className="flex items-center justify-between mb-8">
+        <div className="space-y-12 animate-in fade-in duration-700">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-maison-gold/10 pb-8">
                 <div>
-                    <h1 className="text-3xl font-bold">Content</h1>
-                    <p className="text-gray-500 mt-2">Manage your blog posts and articles</p>
+                    <h1 className="font-serif text-4xl md:text-5xl text-maison-cream mb-3">Content</h1>
+                    <p className="text-maison-stone font-light text-sm tracking-wide uppercase">Manage your blog posts and articles</p>
                 </div>
                 <Link
                     to="/admin/content/new"
-                    className="flex items-center px-6 py-3 bg-black text-white rounded-full hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl"
+                    className="group flex items-center gap-3 px-6 py-3 bg-maison-gold text-maison-dark font-medium uppercase text-xs tracking-widest hover:bg-white transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]"
                 >
-                    <Plus className="w-5 h-5 mr-2" />
-                    New Post
+                    <Plus className="w-4 h-4" />
+                    <span>New Post</span>
                 </Link>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                <table className="w-full">
-                    <thead className="bg-gray-50">
-                        <tr>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Title</th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Created</th>
-                            <th className="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+            <div className="relative overflow-x-auto">
+                <table className="w-full text-left">
+                    <thead>
+                        <tr className="border-b border-maison-gold/20">
+                            <th className="pb-4 pt-2 font-serif font-normal text-maison-stone text-sm uppercase tracking-widest w-[40%]">Title</th>
+                            <th className="pb-4 pt-2 font-serif font-normal text-maison-stone text-sm uppercase tracking-widest">Status</th>
+                            <th className="pb-4 pt-2 font-serif font-normal text-maison-stone text-sm uppercase tracking-widest">Date</th>
+                            <th className="pb-4 pt-2 font-serif font-normal text-maison-stone text-sm uppercase tracking-widest text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-maison-gold/5">
                         {posts.map((post) => (
-                            <tr key={post.id} className="hover:bg-gray-50 transition-colors">
-                                <td className="px-6 py-4">
-                                    <div className="flex items-center">
-                                        <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
-                                            <FileText className="w-5 h-5 text-gray-400" />
+                            <tr key={post.id} className="group hover:bg-white/5 transition-colors">
+                                <td className="py-6 pr-6">
+                                    <div className="flex items-center gap-4">
+                                        <div className="p-3 bg-maison-gold/5 rounded-none border border-maison-gold/10 group-hover:border-maison-gold/30 transition-colors">
+                                            <FileText className="w-5 h-5 text-maison-gold/70" />
                                         </div>
-                                        <div className="font-medium text-gray-900">{post.title}</div>
+                                        <span className="font-serif text-lg text-maison-cream group-hover:text-maison-gold transition-colors">
+                                            {post.title}
+                                        </span>
                                     </div>
                                 </td>
-                                <td className="px-6 py-4">
-                                    <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${post.is_published
-                                        ? 'bg-green-100 text-green-800'
-                                        : 'bg-yellow-100 text-yellow-800'
+                                <td className="py-6">
+                                    <span className={`px-3 py-1 text-[10px] uppercase tracking-widest border ${post.is_published
+                                        ? 'border-green-500/20 text-green-400 bg-green-500/5'
+                                        : 'border-yellow-500/20 text-yellow-400 bg-yellow-500/5'
                                         }`}>
                                         {post.is_published ? 'Published' : 'Draft'}
                                     </span>
                                 </td>
-                                <td className="px-6 py-4 text-gray-500 text-sm">
-                                    {format(new Date(post.created_at), 'MMM d, yyyy')}
+                                <td className="py-6">
+                                    <span className="text-sm font-light text-maison-stone">
+                                        {format(new Date(post.published_at), 'MMM d, yyyy', { locale: bs })}
+                                    </span>
                                 </td>
-                                <td className="px-6 py-4 text-right">
-                                    <div className="flex items-center justify-end space-x-3">
+                                <td className="py-6 text-right">
+                                    <div className="flex justify-end items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
                                         <Link
                                             to={`/admin/content/edit/${post.id}`}
-                                            className="p-2 text-gray-400 hover:text-black hover:bg-gray-100 rounded-lg transition-all"
+                                            className="p-2 text-maison-stone hover:text-white transition-colors hover:bg-white/10 rounded-full"
+                                            title="Edit"
                                         >
                                             <Edit2 className="w-4 h-4" />
                                         </Link>
                                         <button
-                                            onClick={() => deletePost(post.id)}
-                                            className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                                            onClick={() => handleDelete(post.id)}
+                                            className="p-2 text-red-400/70 hover:text-red-400 transition-colors hover:bg-red-500/10 rounded-full"
+                                            title="Delete"
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -123,8 +125,8 @@ export const PostList = () => {
                         ))}
                         {posts.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="px-6 py-12 text-center text-gray-400">
-                                    No posts found. Create your first one!
+                                <td colSpan={4} className="py-12 text-center text-maison-stone font-light italic">
+                                    No posts found. Start writing your first article.
                                 </td>
                             </tr>
                         )}

@@ -38,25 +38,49 @@ export const Blog = () => {
     const [posts, setPosts] = useState<Post[]>([]);
     const [loading, setLoading] = useState(true);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
-        const fetchPosts = async () => {
-            const { data, error } = await supabase
-                .from('content')
-                .select('*')
-                .eq('is_published', true)
-                .order('published_at', { ascending: false });
+        // Trigger entrace animation after mount
+        const timer = setTimeout(() => setIsVisible(true), 100);
 
-            if (error) {
-                console.error('Error fetching posts:', error);
-                setErrorMsg(error.message);
-            } else {
-                setPosts(data || []);
+        const fetchPosts = async () => {
+            console.log('[Blog] Fetching posts...');
+
+            try {
+                // Create a promise that rejects after 5 seconds
+                const timeoutPromise = new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Connection Timeout - Database might be unreachable or RLS policies are blocking access.')), 5000);
+                });
+
+                // Race the fetch against the timeout
+                const { data, error } = await Promise.race([
+                    supabase
+                        .from('content')
+                        .select('*')
+                        .eq('is_published', true)
+                        .order('published_at', { ascending: false }),
+                    timeoutPromise
+                ]) as any;
+
+                if (error) {
+                    console.error('Error fetching posts:', error);
+                    setErrorMsg(error.message);
+                } else {
+                    console.log('[Blog] Got posts:', data?.length);
+                    setPosts(data || []);
+                }
+            } catch (err: any) {
+                console.error('[Blog] Fetch Exception:', err);
+                setErrorMsg(err.message || 'Unknown error occurred');
+            } finally {
+                setLoading(false);
             }
-            setLoading(false);
         };
 
         fetchPosts();
+
+        return () => clearTimeout(timer);
     }, []);
 
     if (loading) {
@@ -87,21 +111,21 @@ export const Blog = () => {
                 <div className="absolute top-0 left-[-200px] w-[600px] h-[600px] bg-maison-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
 
                 {/* Top Badge */}
-                <div className="mb-8 flex items-center gap-3 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                <div className={`mb-8 flex items-center gap-3 transition-all duration-1000 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                     <div className="w-8 h-[1px] bg-maison-gold/50"></div>
                     <span className="text-maison-gold text-[10px] tracking-[0.3em] uppercase font-medium">Budite u toku s događanjima</span>
                 </div>
 
                 {/* Main Title */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-end">
-                    <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                    <div className={`transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                         <h1 className="font-serif">
                             <span className="block text-5xl md:text-7xl lg:text-8xl font-light italic text-maison-cream/90 mb-2">The</span>
                             <span className="block text-6xl md:text-8xl lg:text-9xl font-medium text-maison-cream tracking-tight">Journal.</span>
                         </h1>
                     </div>
 
-                    <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+                    <div className={`transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                         {/* Sidebar Label */}
                         <div className="flex justify-end mb-4">
                             <div className="text-right">
@@ -125,8 +149,8 @@ export const Blog = () => {
                     {posts.map((post, index) => (
                         <article
                             key={post.id}
-                            className="group opacity-0 animate-fade-in-up"
-                            style={{ animationDelay: `${0.2 + index * 0.1}s` }}
+                            className={`group transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                            style={{ transitionDelay: `${200 + index * 100}ms` }}
                         >
                             {/* Image */}
                             <Link to={`/journal/${post.slug}`} className="block overflow-hidden mb-8">
