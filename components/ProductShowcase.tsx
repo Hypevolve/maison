@@ -85,7 +85,7 @@ const ProductShowcase: React.FC = () => {
 
                                  <div className="flex items-center justify-between w-full pt-2">
                                     <span className="font-serif text-3xl text-maison-gold italic">{product.price} BAM</span>
-                                    <button className="group/btn relative overflow-hidden px-8 py-4 border border-maison-gold/20 hover:border-maison-gold/50 transition-colors duration-500">
+                                    <button aria-label={`Naručite ${product.name}`} className="group/btn relative overflow-hidden px-8 py-4 border border-maison-gold/20 hover:border-maison-gold/50 transition-colors duration-500">
                                        <span className="absolute inset-0 bg-maison-gold/10 transform scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
                                        <span className="relative z-10 flex items-center gap-4 text-[10px] uppercase tracking-ultra text-maison-gold group-hover/btn:text-white">
                                           Naručite <ArrowUpRight size={14} />
