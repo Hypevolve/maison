@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../../../supabaseClient';
 import { Link } from 'react-router-dom';
 import { Plus, Edit2, Trash2, FileText, Loader2 } from 'lucide-react';

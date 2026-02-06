@@ -1,6 +1,6 @@
 import { Navigate, Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { FileText, LogOut, LayoutDashboard } from 'lucide-react';
+import { FileText, LogOut } from 'lucide-react';
 import { supabase } from '@/supabaseClient';
 
 export const AdminLayout = () => {

@@ -21,33 +21,36 @@ import { BlogDetail } from './pages/BlogDetail';
 // Lazy load debug dashboard to not bloat main bundle
 const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
 
-import CustomCursor from './components/CustomCursor';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { CustomCursor } from './components/CustomCursor';
 
-function App() {
+const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <CustomCursor />
-      <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<PublicLayout />}>
-          <Route index element={<Home />} />
-          <Route path="journal" element={<Blog />} />
-          <Route path="journal/:slug" element={<BlogDetail />} />
-        </Route>
+    <ErrorBoundary>
+      <AuthProvider>
+        <CustomCursor />
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<PublicLayout />}>
+            <Route index element={<Home />} />
+            <Route path="journal" element={<Blog />} />
+            <Route path="journal/:slug" element={<BlogDetail />} />
+          </Route>
 
-        {/* Admin Routes */}
-        <Route path="/admin/login" element={<Login />} />
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<PostList />} />
-          <Route path="content" element={<PostList />} />
-          <Route path="content/new" element={<PostEditor />} />
-          <Route path="content/edit/:id" element={<PostEditor />} />
-        </Route>
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<PostList />} />
+            <Route path="content" element={<PostList />} />
+            <Route path="content/new" element={<PostEditor />} />
+            <Route path="content/edit/:id" element={<PostEditor />} />
+          </Route>
 
-        {/* Hidden Debug Route */}
-        <Route path="/admin/debug" element={<React.Suspense fallback={<div>Loading...</div>}><DebugDashboard /></React.Suspense>} />
-      </Routes>
-    </AuthProvider>
+          {/* Hidden Debug Route */}
+          <Route path="/admin/debug" element={<React.Suspense fallback={<div>Loading...</div>}><DebugDashboard /></React.Suspense>} />
+        </Routes>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }
 

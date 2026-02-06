@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, ShoppingBag } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_ITEMS } from '../constants';
 
-const Navbar: React.FC = () => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -43,9 +43,12 @@ const Navbar: React.FC = () => {
           {/* Menu Trigger */}
           <button
             onClick={() => setIsMenuOpen(true)}
+            aria-expanded={isMenuOpen}
+            aria-label="Toggle menu"
+            aria-controls="mobile-menu"
             className="group flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors"
           >
-            <div className="flex flex-col space-y-1.5 w-6">
+            <div className="flex flex-col space-y-1.5 w-6" aria-hidden="true">
               <span className="w-full h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-75"></span>
               <span className="w-3/4 h-[1px] bg-current transform origin-right transition-transform duration-500 group-hover:scale-x-100"></span>
             </div>
@@ -82,7 +85,7 @@ const Navbar: React.FC = () => {
           <span className="text-[10px] uppercase tracking-ultra">Zatvori</span>
         </button>
 
-        <ul className="text-center space-y-8">
+        <ul id="mobile-menu" className="text-center space-y-8">
           {NAVIGATION_ITEMS.map((item, idx) => (
             <li key={item.label} className={`overflow-hidden transition-all duration-700 delay-${idx * 100} ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
               <Link
@@ -103,5 +106,3 @@ const Navbar: React.FC = () => {
     </>
   );
 };
-
-export default Navbar;

@@ -2,7 +2,7 @@ import React from 'react';
 import { PRODUCTS } from '../constants';
 import { ArrowUpRight } from 'lucide-react';
 
-const ProductShowcase: React.FC = () => {
+export const ProductShowcase: React.FC = () => {
    return (
       <section id="collection" className="relative py-32 md:py-48 overflow-hidden bg-[#0F0A08]">
 
@@ -105,5 +105,3 @@ const ProductShowcase: React.FC = () => {
       </section>
    );
 };
-
-export default ProductShowcase;

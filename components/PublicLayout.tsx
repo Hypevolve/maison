@@ -1,10 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
+import { Navbar } from './Navbar';
+import { Footer } from './Footer';
 import { LenisProvider } from './LenisProvider';
-import ScrollToTop from './ScrollToTop';
-import Chatbot from './Chatbot';
+import { ScrollToTop } from './ScrollToTop';
+import { Chatbot } from './Chatbot';
 
 // Atmospheric Background Component - "Liquid Gold" Theme
 const AtmosphericBackground = () => (

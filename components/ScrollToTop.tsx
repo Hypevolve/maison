@@ -9,7 +9,7 @@ import { useLenis } from './LenisProvider';
  * falls back to native scrollTo otherwise.
  * Uses location.key which changes on EVERY navigation (even same path).
  */
-const ScrollToTop = () => {
+export const ScrollToTop: React.FC = () => {
     const location = useLocation();
     const { lenis } = useLenis();
 
@@ -41,4 +41,4 @@ const ScrollToTop = () => {
     return null;
 };
 
-export default ScrollToTop;
+

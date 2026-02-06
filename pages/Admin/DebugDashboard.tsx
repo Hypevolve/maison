@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '../../supabaseClient';
 import { nuker } from '../../utils/nuker';
 
-export default function DebugDashboard() {
+const DebugDashboard: React.FC = () => {
     const [report, setReport] = useState<any>({});
     const [loading, setLoading] = useState(true);
 
@@ -29,7 +29,7 @@ export default function DebugDashboard() {
         // 4. Database Connectivity
         try {
             const start = performance.now();
-            const { data, error, count } = await supabase.from('content').select('*', { count: 'exact', head: true });
+            const { error, count } = await supabase.from('content').select('*', { count: 'exact', head: true });
             const duration = performance.now() - start;
 
             results.dbConnection = error ? 'FAILED' : 'SUCCESS';
@@ -70,7 +70,7 @@ export default function DebugDashboard() {
                         </button>
 
                         <button
-                            onClick={nuker}
+                            onClick={() => nuker()}
                             className="px-4 py-2 bg-red-900 text-white hover:bg-red-700 animate-pulse"
                         >
                             NUKE LOCAL STATE (Fix Login)
@@ -89,4 +89,6 @@ export default function DebugDashboard() {
             </div>
         </div>
     );
-}
+};
+
+export default DebugDashboard;

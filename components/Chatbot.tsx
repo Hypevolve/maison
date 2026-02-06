@@ -15,7 +15,7 @@ const INITIAL_SUGGESTIONS = [
     "Koji su sastojci proizvoda?"
 ];
 
-const Chatbot: React.FC = () => {
+export const Chatbot: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [showLauncher, setShowLauncher] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
@@ -124,7 +124,11 @@ const Chatbot: React.FC = () => {
 
             {/* Chat Window */}
             {isOpen && (
-                <div className="fixed bottom-6 right-6 z-[9990] w-[350px] md:w-[380px] h-[600px] max-h-[80vh] bg-[#F9F7F5] shadow-2xl flex flex-col overflow-hidden border border-[#E6C68B]/30 animate-fade-in-up font-sans">
+                <div
+                    role="dialog"
+                    aria-label="Support Chat"
+                    className="fixed bottom-6 right-6 z-[9990] w-[350px] md:w-[380px] h-[600px] max-h-[80vh] bg-[#F9F7F5] shadow-2xl flex flex-col overflow-hidden border border-[#E6C68B]/30 animate-fade-in-up font-sans"
+                >
 
                     {/* Header */}
                     <div className="bg-[#1C120F] p-5 flex justify-between items-center text-[#E6C68B] relative overflow-hidden">
@@ -143,6 +147,7 @@ const Chatbot: React.FC = () => {
                         </div>
                         <button
                             onClick={() => setIsOpen(false)}
+                            aria-label="Close Chat"
                             className="text-[#F7F2EA]/60 hover:text-[#F7F2EA] transition-colors p-1 hover:bg-white/10 rounded-full cursor-pointer relative z-10"
                         >
                             <X size={20} />
@@ -225,4 +230,4 @@ const Chatbot: React.FC = () => {
     );
 };
 
-export default Chatbot;
+

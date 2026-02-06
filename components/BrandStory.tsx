@@ -4,7 +4,7 @@ import React from 'react';
 // To use your specific image, upload it to your project (e.g. public folder) and replace this URL with the path (e.g., "/marina.jpg").
 const FOUNDER_IMAGE = "/images/founder.webp";
 
-const BrandStory: React.FC = () => {
+export const BrandStory: React.FC = () => {
    return (
       <section id="story" className="relative py-32 md:py-48 bg-[#0F0A08] overflow-hidden">
 
@@ -91,5 +91,3 @@ const BrandStory: React.FC = () => {
       </section>
    );
 };
-
-export default BrandStory;

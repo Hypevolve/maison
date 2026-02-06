@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 
-const Hero: React.FC = () => {
+export const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
   const ticking = useRef(false);
 
@@ -88,5 +88,3 @@ const Hero: React.FC = () => {
     </section>
   );
 };
-
-export default Hero;

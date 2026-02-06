@@ -7,7 +7,7 @@ import Placeholder from '@tiptap/extension-placeholder';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '@/supabaseClient';
 import { useAuth } from '@/contexts/AuthContext';
-import { ArrowLeft, Save, Image as ImageIcon, Globe, Calendar, Search, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Save, Image as ImageIcon, Globe, Search, ArrowUpRight } from 'lucide-react';
 import clsx from 'clsx';
 
 export const PostEditor = () => {
@@ -192,6 +192,7 @@ export const PostEditor = () => {
                 <div className="lg:col-span-8 space-y-8 animate-in slide-in-from-bottom-4 duration-700">
                     <input
                         type="text"
+                        aria-label="Article Title"
                         placeholder="Article Title..."
                         value={title}
                         onChange={handleTitleChange}
@@ -225,6 +226,7 @@ export const PostEditor = () => {
                         </div>
                         <input
                             type="text"
+                            aria-label="Cover Image URL"
                             placeholder="https://..."
                             value={imageUrl}
                             onChange={(e) => setImageUrl(e.target.value)}
@@ -245,6 +247,7 @@ export const PostEditor = () => {
                                 <span>/journal/</span>
                                 <input
                                     type="text"
+                                    aria-label="URL Slug"
                                     value={slug}
                                     onChange={(e) => setSlug(e.target.value)}
                                     className="bg-transparent text-maison-gold flex-1 outline-none"
@@ -259,6 +262,7 @@ export const PostEditor = () => {
                             </div>
                             <input
                                 type="text"
+                                aria-label="Meta Title"
                                 value={metaTitle}
                                 onChange={(e) => setMetaTitle(e.target.value)}
                                 placeholder={title || "SEO Title"}
@@ -272,6 +276,7 @@ export const PostEditor = () => {
                                 <span className={clsx("text-[9px]", metaDescription.length > 160 ? "text-red-400" : "text-green-500/50")}>{metaDescription.length}/160</span>
                             </div>
                             <textarea
+                                aria-label="Meta Description"
                                 value={metaDescription}
                                 onChange={(e) => setMetaDescription(e.target.value)}
                                 placeholder="Brief summary of the article..."
@@ -284,6 +289,7 @@ export const PostEditor = () => {
                             <label className="text-[10px] uppercase tracking-widest text-maison-stone">Keywords</label>
                             <input
                                 type="text"
+                                aria-label="Keywords"
                                 value={keywords}
                                 onChange={(e) => setKeywords(e.target.value)}
                                 placeholder="skincare, luxury, gold..."

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-const Footer: React.FC = () => {
+export const Footer: React.FC = () => {
    return (
       <footer id="footer" className="relative pt-32 pb-12 border-t border-maison-gold/5 overflow-hidden bg-[#0F0A08]">
 
@@ -90,5 +90,3 @@ const Footer: React.FC = () => {
       </footer>
    );
 };
-
-export default Footer;

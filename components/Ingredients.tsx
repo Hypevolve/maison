@@ -28,7 +28,7 @@ const ingredients = [
   }
 ];
 
-const Ingredients: React.FC = () => {
+export const Ingredients: React.FC = () => {
   return (
     <section id="ingredients" className="relative py-32 md:py-48 bg-[#0F0A08] overflow-hidden">
 
@@ -123,5 +123,3 @@ const Ingredients: React.FC = () => {
     </section>
   );
 };
-
-export default Ingredients;

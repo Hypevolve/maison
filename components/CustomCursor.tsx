@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const CustomCursor = () => {
+export const CustomCursor: React.FC = () => {
     const dotRef = useRef<HTMLDivElement>(null);
     const ringRef = useRef<HTMLDivElement>(null);
 
@@ -51,4 +51,4 @@ const CustomCursor = () => {
     );
 };
 
-export default CustomCursor;
+

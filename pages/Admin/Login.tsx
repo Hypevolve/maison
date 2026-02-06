@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { supabase } from '../../supabaseClient';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Loader2, ArrowRight } from 'lucide-react';
+import { Loader2, ArrowRight } from 'lucide-react';
 
 export const Login = () => {
     const [email, setEmail] = useState('');
@@ -94,8 +94,9 @@ export const Login = () => {
 
                 <form onSubmit={handleLogin} className="space-y-8">
                     <div className="group space-y-2">
-                        <label className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Email Address</label>
+                        <label htmlFor="email" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Email Address</label>
                         <input
+                            id="email"
                             type="email"
                             required
                             value={email}
@@ -105,8 +106,9 @@ export const Login = () => {
                         />
                     </div>
                     <div className="group space-y-2">
-                        <label className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Password</label>
+                        <label htmlFor="password" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Password</label>
                         <input
+                            id="password"
                             type="password"
                             required
                             value={password}
