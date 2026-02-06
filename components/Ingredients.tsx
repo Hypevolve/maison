@@ -30,7 +30,7 @@ const ingredients = [
 
 export const Ingredients: React.FC = () => {
   return (
-    <section id="ingredients" className="relative py-32 md:py-48 bg-[#0F0A08] overflow-hidden">
+    <section id="ingredients" className="relative pt-32 pb-12 md:pt-48 md:pb-20 bg-[#0F0A08] overflow-hidden">
 
       {/* Background Atmosphere */}
       <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-maison-gold/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-20"></div>
@@ -117,7 +117,17 @@ export const Ingredients: React.FC = () => {
         </div>
 
         {/* Footer Line */}
-        <div className="mt-32 w-full h-[1px] bg-gradient-to-r from-transparent via-maison-gold/20 to-transparent"></div>
+        {/* Refined Footer Transition */}
+        {/* Refined Footer Transition - Decent & Profound */}
+        <div className="mt-32 w-full flex flex-col items-center relative z-20">
+          <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-maison-gold/20 to-transparent relative">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rotate-45 border border-maison-gold/30 bg-[#0F0A08]"></div>
+          </div>
+        </div>
+
+        {/* Cinematic Bottom Fade - Smoother, Deeper */}
+        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-[#0F0A08] via-[#0F0A08]/80 to-transparent pointer-events-none z-10"></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-32 bg-maison-gold/5 blur-[80px] rounded-full pointer-events-none mix-blend-screen opacity-30 z-0"></div>
 
       </div>
     </section>
