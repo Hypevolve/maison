@@ -1,20 +1,63 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Maison de MS — L'Excellence de la Beauté
 
-# Run and deploy your AI Studio app
+Maison de MS is a premium skincare brand based in Banja Luka, combining avant-garde science with nature's finest gifts. This repository contains the official web platform for Maison de MS, featuring a cinematic User Experience, spatial interface design, and deep integration with modern web technologies.
 
-This contains everything you need to run your app locally.
+## 🏛️ Brand Essence
+- **Vision**: Redefining luxury beauty through alchemy and resilience.
+- **Craft**: 24-karat colloidal gold, Alpine botanicals, and cellular regeneration.
+- **Ethos**: "True beauty begins the moment you stop apologizing for who you are."
 
-View your app in AI Studio: https://ai.studio/apps/drive/13Kp8tURNjRNiaNXJRRZe8q94IZ8dsVUd
+## 🎨 Design System (Liquid Gold)
+The interface follows a "Liquid Gold" and "Atmospheric Dark" aesthetic using a curated palette of design tokens:
 
-## Run Locally
+| Token | HEX | Description |
+| :--- | :--- | :--- |
+| `maison-dark` | `#0F0A08` | Primary midnight background |
+| `maison-gold` | `#E6C68B` | Signature metallic gold |
+| `maison-cream` | `#F7F2EA` | Soft bone/silk typography |
+| `maison-amber` | `#D48C45` | Warm lighting & accents |
 
-**Prerequisites:**  Node.js
+## 🛠️ Technology Stack
+- **Framework**: Next.js (App Router & React 19)
+- **Styling**: Tailwind CSS v4
+- **Motion**: Framer Motion
+- **Database/Auth**: Supabase
+- **Testing**: Playwright
 
+## 🚀 Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Prerequisites
+- Node.js (v18+)
+
+### Step-by-Step Installation
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/Hypevolve/maison.git
+    cd maison
+    ```
+
+2.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Configure Environment**
+    Create a `.env.local` file and add your credentials:
+    ```env
+    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+    ```
+
+4.  **Run Development Server**
+    ```bash
+    npm run dev
+    ```
+
+## 🏗️ Deployment
+Optimized for deployment on **Vercel** or any modern edge hosting provider.
+```bash
+npm run build
+```
+
+---
+© 2026 Maison de MS. All Rights Reserved.
