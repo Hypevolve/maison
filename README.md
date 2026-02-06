@@ -60,4 +60,4 @@ npm run build
 ```
 
 ---
-© 2026 Maison de MS. All Rights Reserved.
+© 2026 Hypevolve. All Rights Reserved.
