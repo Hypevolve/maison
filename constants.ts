@@ -15,7 +15,7 @@ export const PRODUCTS: Product[] = [
     category: 'Ćelijska Obnova',
     price: 480,
     description: 'Vrhunac dostignuća laboratorije Maison. Ova hiper-koncentrisana emulzija koristi provodljivu snagu 24-karatnog koloidnog zlata kako bi duboko u dermis dopremila naš zaštićeni bio-morski kompleks. Temeljno restrukturira barijeru kože, poništavajući vidljive znakove starenja dok pruža trenutnu, eteričnu blistavost.',
-    image: '/images/cream.webp',
+    image: '/images/MS-Cream.png',
     features: ['24k Koloidno Zlato', 'Crna Baccara Ruža', 'Obnova Lipidne Barijere'],
   },
   {
@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
     category: 'Revitalizacija Kose',
     price: 350,
     description: 'Transformativni eliksir za krunu koju nosite svakodnevno. Prožet matičnim stanicama hladno prešanog argana i tečnim zlatom, ovaj lagani serum zatvara kutikulu, pruža sjaj poput ogledala i jača vlakna kose iznutra. Dizajniran da vrati dostojanstvo i vitalnost oštećenoj kosi.',
-    image: '/images/serum.webp',
+    image: '/images/MS-Serum.png',
     features: ['Matične Ćelije Argana', 'Tečno Zlato', 'Jačanje Vlakana'],
   }
 ];
