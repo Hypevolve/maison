@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { LenisProvider } from './LenisProvider';
 import ScrollToTop from './ScrollToTop';
+import Chatbot from './Chatbot';
 
 // Atmospheric Background Component - "Liquid Gold" Theme
 const AtmosphericBackground = () => (
@@ -58,6 +59,7 @@ export const PublicLayout = () => {
     return (
         <LenisProvider>
             <ScrollToTop />
+            <Chatbot />
             <div className="relative min-h-screen text-maison-cream">
                 <AtmosphericBackground />
 
