@@ -2,7 +2,7 @@ import React from 'react';
 
 // NOTE: I have updated this to a new placeholder that matches the style of your attachment.
 // To use your specific image, upload it to your project (e.g. public folder) and replace this URL with the path (e.g., "/marina.jpg").
-const FOUNDER_IMAGE = "/images/founder.webp";
+const FOUNDER_IMAGE = "/images/marina.png";
 
 export const BrandStory: React.FC = () => {
    return (
