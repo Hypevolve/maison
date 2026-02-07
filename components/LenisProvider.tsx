@@ -18,6 +18,14 @@ export const LenisProvider: React.FC<LenisProviderProps> = ({ children }) => {
     const rafRef = useRef<number | null>(null);
 
     useEffect(() => {
+        // Skip Lenis on touch/mobile devices — native scrolling is smoother
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
+            || 'ontouchstart' in window;
+
+        if (isTouchDevice) {
+            return; // Use native scrolling on mobile
+        }
+
         const lenisInstance = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
