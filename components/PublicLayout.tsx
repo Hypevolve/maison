@@ -13,13 +13,14 @@ const AtmosphericBackground = () => (
         <div className="absolute inset-0 bg-[#0F0A08]"></div>
 
         {/* Warm Amber Flow - Top Left */}
-        <div className="absolute top-[-20%] left-[-10%] w-[90vw] h-[90vw] bg-maison-amber/10 rounded-full blur-[140px] animate-blob mix-blend-screen"></div>
+        {/* Optimized: reduced blur and removed animation on mobile */}
+        <div className="absolute top-[-20%] left-[-10%] w-[90vw] h-[90vw] bg-maison-amber/10 rounded-full blur-[60px] md:blur-[140px] md:animate-blob mix-blend-screen will-change-transform"></div>
 
         {/* Rich Gold Flow - Bottom Right */}
-        <div className="absolute bottom-[-20%] right-[-10%] w-[80vw] h-[80vw] bg-maison-gold/5 rounded-full blur-[120px] animate-blob mix-blend-screen" style={{ animationDelay: '5s' }}></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[80vw] h-[80vw] bg-maison-gold/5 rounded-full blur-[40px] md:blur-[120px] md:animate-blob mix-blend-screen will-change-transform" style={{ animationDelay: '5s' }}></div>
 
         {/* Central Highlight */}
-        <div className="absolute top-[30%] left-[20%] w-[60vw] h-[60vw] bg-[#6B4226]/20 rounded-full blur-[100px] animate-blob mix-blend-screen" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-[30%] left-[20%] w-[60vw] h-[60vw] bg-[#6B4226]/20 rounded-full blur-[40px] md:blur-[100px] md:animate-blob mix-blend-screen will-change-transform" style={{ animationDelay: '2s' }}></div>
 
         {/* Warm Vignette Overlay */}
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#0F0A08]/40 to-[#0F0A08] opacity-90"></div>
