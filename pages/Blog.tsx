@@ -141,11 +141,10 @@ export const Blog = () => {
             {/* ===== ARTICLES GRID ===== */}
             <section className="pb-32 px-6 md:px-12 lg:px-20 max-w-[1600px] mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20 md:gap-y-32">
-                    {posts.map((post, index) => (
+                    {posts.map((post) => (
                         <article
                             key={post.id}
-                            className={`group transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                            style={{ transitionDelay: `${200 + index * 100}ms` }}
+                            className={`group transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
                         >
                             {/* Image */}
                             <Link to={`/journal/${post.slug}`} className="block overflow-hidden mb-8">
