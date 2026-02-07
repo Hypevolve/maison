@@ -14,22 +14,17 @@ interface Post {
     body: string;
 }
 
-// Helper to strip HTML and get excerpt
-const getExcerpt = (html: string, limit: number = 150) => {
-    const tmp = document.createElement("DIV");
-    tmp.innerHTML = html;
-    let text = tmp.textContent || tmp.innerText || "";
-    text = text.replace(/\s+/g, ' ').trim();
+// Helper to strip HTML and get excerpt (regex-based to avoid DOM blocking)
+const getExcerpt = (html: string, limit: number = 150): string => {
+    const text = html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
     if (text.length <= limit) return text;
     return text.substring(0, limit) + "...";
 };
 
-// Estimate read time
-const getReadTime = (html: string) => {
-    const tmp = document.createElement("DIV");
-    tmp.innerHTML = html;
-    const text = tmp.textContent || tmp.innerText || "";
-    const words = text.split(/\s+/).length;
+// Estimate read time (regex-based to avoid DOM blocking)
+const getReadTime = (html: string): string => {
+    const text = html.replace(/<[^>]*>/g, '');
+    const words = text.split(/\s+/).filter(Boolean).length;
     const minutes = Math.ceil(words / 200);
     return `${minutes} MIN ČITANJA`;
 };
