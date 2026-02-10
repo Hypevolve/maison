@@ -4,26 +4,26 @@ import { ArrowRight } from 'lucide-react';
 const ingredients = [
   {
     id: "01",
-    name: "Koloidno Zlato",
-    scientific: "Aurum Metallicum",
-    desc: "Suspenzija submikrometarskih čestica zlata koja djeluje kao bioprovodnik. Poboljšava apsorpciju aktivnih sastojaka dok stimuliše ćelijsko disanje, rezultirajući trenutnom, unutrašnjom blistavošću.",
-    origin: "Laboratorija Švicarskih Alpa",
+    name: "Rosa Damascena",
+    scientific: "Rosa Damascena Hydrosol",
+    desc: "U srcu naše formule leži ružina voda — destilat hiljada latica damask ruže, sakupljenih u zoru dok je rosa još na cvetovima. Ovaj dragoceni hidrolat, star koliko i sama tradicija parfimera, pruža koži trenutni osećaj svežine i suptilne mekoće. Njen nežni zagrljaj smiruje, osvežava i priprema kožu da primi svaki sledeći sloj nege sa zahvalnošću.",
+    origin: "Dolina Ruža",
     image: "https://i.postimg.cc/8P0TyqGC/01.jpg"
   },
   {
     id: "02",
-    name: "Crna Orhideja",
-    scientific: "Cycnoches Cooperi",
-    desc: "Ubrana na vrhuncu cvata u peruanskim Andama, ovaj rijetki adaptogen inhibira slobodne radikale i reguliše imunitet kože. Stvara zaštitni štit protiv faktora starenja iz okoline.",
-    origin: "Visoravni Anda",
+    name: "Peptidna Tehnologija",
+    scientific: "Palmitoyl Tripeptide-5 · Acetyl Hexapeptide-8 · Sodium Hyaluronate",
+    desc: "Gde se nauka susreće sa elegancijom, rađa se nova generacija nege. Peptidi u našoj kremama deluju poput nevidljivih arhitekata — grade, učvršćuju i zaglađuju kožu iznutra. Hijaluronska kiselina privlači i zadržava vlagu duboko u tkivu, dok Pullulan stvara lagan, nevidljiv film koji štiti od urbanog stresa i zagađenja. Rezultat je koža koja ne samo da izgleda mlađe, već se i oseća otpornijom, snažnijom, spremnijom za svaki dan.",
+    origin: "Savremena Biotehnologija",
     image: "https://i.postimg.cc/TY4TkZxh/02.jpg"
   },
   {
     id: "03",
-    name: "Matična Mliječ",
-    scientific: "Apis Mellifera",
-    desc: "Ekskluzivna hrana Matice pčele. Bogata aminokiselinama i lipidima, oponaša prirodnu barijeru vlage kože kako bi popravila teksturu i poboljšala elastičnost za oblikovanu, mladoliku konturu.",
-    origin: "Francuski Pčelinjaci",
+    name: "Dragocena Ulja",
+    scientific: "Argania Spinosa · Macadamia Integrifolia · Simmondsia Chinensis",
+    desc: "Tri ulja, tri kontinenta, jedna filozofija — negovati bez ostatka. Arganovo ulje, zlato marokanskih šuma, duboko hrani svaku nit kose i daruje joj otpornost. Makadamija ulje, blago australijskih plantaža, zaglađuje teksturu i daje svilenkast dodir. Jojoba ulje, pustinjski eliksir, savršeno imitira prirodni sebum kože i kose, čineći ih mekanim, sjajnim i savršeno uravnoteženim. Zajedno, ova tri ulja pretvaraju svakodnevnu negu u ritual čistog luksuza.",
+    origin: "Tri Kontinenta",
     image: "https://i.postimg.cc/15jyWLSX/03.jpg"
   }
 ];
@@ -154,7 +154,7 @@ export const Ingredients: React.FC = () => {
     subtitle: ing.scientific,
     title: ing.name,
     description: ing.desc,
-    footerLabel: "Porijeklo",
+    footerLabel: "Poreklo",
     footerValue: ing.origin,
     image: ing.image
   }));
