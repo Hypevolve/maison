@@ -148,6 +148,22 @@ html.lenis body {
   }
 }
 
+/* When product detail drawer is open: restore native cursor and hide custom cursor */
+html.product-detail-open,
+html.product-detail-open body,
+html.product-detail-open a,
+html.product-detail-open button,
+html.product-detail-open input,
+html.product-detail-open textarea,
+html.product-detail-open select {
+  cursor: auto !important;
+}
+
+html.product-detail-open .cursor-dot,
+html.product-detail-open .cursor-ring {
+  display: none !important;
+}
+
 /* Hide chatbot launcher when product detail is open */
 html.product-detail-open [aria-label="Open Support Chat"],
 html.product-detail-open [aria-label="Support Chat"] {
