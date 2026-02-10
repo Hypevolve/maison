@@ -1,8 +1,29 @@
-import React from 'react';
+
+import React, { useState, useEffect } from 'react';
 import { PRODUCTS } from '../constants';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, X, Plus, Minus } from 'lucide-react';
+import { Product } from '../types';
 
 export const ProductShowcase: React.FC = () => {
+   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+   const [activeAccordion, setActiveAccordion] = useState<string | null>(null);
+
+   // Disable body scroll when modal is open
+   useEffect(() => {
+      if (selectedProduct) {
+         document.body.style.overflow = 'hidden';
+      } else {
+         document.body.style.overflow = 'unset';
+      }
+      return () => {
+         document.body.style.overflow = 'unset';
+      };
+   }, [selectedProduct]);
+
+   const toggleAccordion = (id: string) => {
+      setActiveAccordion(activeAccordion === id ? null : id);
+   };
+
    return (
       <section id="collection" className="relative py-32 md:py-48 overflow-hidden bg-[#0F0A08]">
 
@@ -32,7 +53,7 @@ export const ProductShowcase: React.FC = () => {
                            ? 'lg:col-span-8 lg:col-start-1 lg:row-start-1'
                            : 'lg:col-span-8 lg:col-start-5 lg:row-start-1'
                            }`}>
-                           <div className="relative aspect-[3/4] md:aspect-[16/10] overflow-hidden shadow-2xl w-full border border-white/5">
+                           <div className={`relative aspect-[3/4] md:aspect-[16/10] overflow-hidden shadow-2xl w-full border border-white/5 ${product.isLimited ? 'border-maison-gold/40' : ''} cursor-pointer`} onClick={() => setSelectedProduct(product)}>
                               <img
                                  src={product.image}
                                  alt={product.name}
@@ -43,6 +64,13 @@ export const ProductShowcase: React.FC = () => {
                               />
                               {/* Cinematic Overlay */}
                               <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-80"></div>
+
+                              {/* View Details Hint */}
+                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20 backdrop-blur-[2px]">
+                                 <span className="px-6 py-3 border border-white/30 rounded-full text-xs text-white uppercase tracking-widest bg-black/40 backdrop-blur-md">
+                                    Pogledaj Detalje
+                                 </span>
+                              </div>
                            </div>
                         </div>
 
@@ -51,16 +79,19 @@ export const ProductShowcase: React.FC = () => {
                            ? 'lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-32 lg:-ml-16'
                            : 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-32 lg:-mr-16'
                            }`}>
-                           <div className="backdrop-blur-2xl bg-[#15100E]/90 border border-maison-gold/10 p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                           <div className={`backdrop-blur-2xl bg-[#15100E]/90 border p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)] ${product.isLimited ? 'border-maison-gold/40 bg-[#1C120F]/95' : 'border-maison-gold/10'}`}>
 
                               {/* Decorative Corners */}
                               <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-maison-gold/40"></div>
-                              <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-maison-gold/40"></div>
+                              <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-maison-gold/40"></div>
 
                               <div className="flex flex-col items-start">
                                  <span className="text-maison-gold text-[9px] uppercase tracking-ultra mb-6 flex items-center gap-4">
                                     <span className="w-12 h-[1px] bg-maison-gold/40"></span>
                                     {product.category}
+                                    {product.isLimited && (
+                                       <span className="ml-2 px-2 py-0.5 border border-maison-gold text-maison-gold text-[8px] rounded-full">LIMITED</span>
+                                    )}
                                  </span>
 
                                  <h3 className="font-serif text-4xl md:text-5xl lg:text-6xl text-maison-cream mb-6 leading-[1] tracking-tight">
@@ -70,9 +101,16 @@ export const ProductShowcase: React.FC = () => {
                                     </span>
                                  </h3>
 
-                                 <p className="text-maison-cream/70 font-light text-sm md:text-base leading-relaxed mb-10 max-w-lg">
+                                 <p className="text-maison-cream/70 font-light text-sm md:text-base leading-relaxed mb-8 max-w-lg line-clamp-4">
                                     {product.description}
                                  </p>
+
+                                 <button
+                                    onClick={() => setSelectedProduct(product)}
+                                    className="text-maison-gold text-xs uppercase tracking-widest hover:text-white transition-colors mb-10 pb-1 border-b border-maison-gold/30 hover:border-white/50"
+                                 >
+                                    Saznaj više
+                                 </button>
 
                                  <div className="flex flex-wrap gap-x-8 gap-y-4 mb-10 border-t border-maison-gold/10 pt-8 w-full">
                                     {product.features.map(feature => (
@@ -102,6 +140,143 @@ export const ProductShowcase: React.FC = () => {
             </div>
 
          </div>
+
+         {/* --- CINEMATIC SPLIT-SCREEN DRAWER (Expert UX Mode) --- */}
+         {selectedProduct && (
+            <div className="fixed inset-0 z-[100] flex justify-end">
+
+               {/* Backdrop - Click to Close */}
+               <div
+                  className="absolute inset-0 bg-black/60 backdrop-blur-md animate-fade-in"
+                  onClick={() => setSelectedProduct(null)}
+               ></div>
+
+               {/* Drawer Container */}
+               <div className="relative w-full lg:w-[75vw] max-w-[1400px] h-full bg-[#0F0A08] shadow-2xl animate-slide-in-right flex flex-col lg:flex-row overflow-hidden border-l border-white/5">
+
+                  {/* Close Button - Sticky/Always visible */}
+                  <button
+                     onClick={() => setSelectedProduct(null)}
+                     className="absolute top-6 right-6 lg:left-6 lg:right-auto z-50 p-3 rounded-full bg-black/20 backdrop-blur-md border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all"
+                  >
+                     <X size={20} />
+                  </button>
+
+                  {/* LEFT COLUMN: Visuals (Sticky on Desktop, Top on Mobile) */}
+                  <div className="relative w-full lg:w-[45%] h-[40vh] lg:h-full lg:order-1 bg-[#15100E]">
+                     <img
+                        src={selectedProduct.image}
+                        alt={selectedProduct.name}
+                        className="w-full h-full object-cover opacity-90"
+                     />
+                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-60"></div>
+                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0F0A08] hidden lg:block"></div>
+                  </div>
+
+                  {/* RIGHT COLUMN: Content (Scrollable) */}
+                  <div className="relative w-full lg:w-[55%] h-full flex flex-col lg:order-2 bg-[#0F0A08] overflow-y-auto custom-scrollbar">
+
+                     <div className="p-8 md:p-16 lg:p-24 pb-32">
+
+                        {/* Header */}
+                        <div className="mb-12 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                           <span className="inline-block px-3 py-1 mb-6 border border-maison-gold/30 rounded-full text-[10px] uppercase tracking-widest text-maison-gold bg-maison-gold/5">
+                              {selectedProduct.category}
+                           </span>
+                           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-maison-cream leading-[1.1] mb-4">
+                              {selectedProduct.name}
+                           </h2>
+                           <p className="font-serif text-2xl text-maison-gold italic">
+                              {selectedProduct.price} BAM
+                           </p>
+                        </div>
+
+                        {/* The Ritual (Description) */}
+                        <div className="mb-16 space-y-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                           <h3 className="text-xs uppercase tracking-ultra text-white/40 mb-4 border-b border-white/5 pb-2">Ritual</h3>
+                           <p className="text-lg md:text-xl text-maison-cream/90 font-light leading-relaxed font-serif">
+                              {selectedProduct.description}
+                           </p>
+                           {selectedProduct.longDescription && (
+                              <p className="text-maison-cream/60 font-light leading-relaxed">
+                                 {selectedProduct.longDescription}
+                              </p>
+                           )}
+                        </div>
+
+                        {/* Benefits Grid */}
+                        {selectedProduct.benefits && (
+                           <div className="mb-16 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                              <h3 className="text-xs uppercase tracking-ultra text-white/40 mb-6 border-b border-white/5 pb-2">Benefiti</h3>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                 {selectedProduct.benefits.map((benefit, i) => (
+                                    <div key={i} className="flex items-start gap-4">
+                                       <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 text-maison-gold text-xs">
+                                          {i + 1}
+                                       </div>
+                                       <span className="text-maison-cream/80 font-light text-sm pt-1.5">{benefit}</span>
+                                    </div>
+                                 ))}
+                              </div>
+                           </div>
+                        )}
+
+                        {/* Accordions (Usage & INCI) */}
+                        <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+
+                           {/* Usage Accordion */}
+                           {selectedProduct.usage && (
+                              <div className="border border-white/10 rounded-lg overflow-hidden bg-white/5 transition-colors hover:bg-white/10">
+                                 <button
+                                    onClick={() => toggleAccordion('usage')}
+                                    className="w-full flex items-center justify-between p-6 text-left"
+                                 >
+                                    <span className="text-sm uppercase tracking-widest text-maison-cream/90">Način Upotrebe</span>
+                                    {activeAccordion === 'usage' ? <Minus size={16} className="text-maison-gold" /> : <Plus size={16} className="text-maison-gold/50" />}
+                                 </button>
+                                 <div className={`overflow-hidden transition-all duration-500 ease-in-out ${activeAccordion === 'usage' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+                                    <div className="p-6 pt-0 text-maison-cream/70 font-light text-sm leading-relaxed">
+                                       {selectedProduct.usage}
+                                    </div>
+                                 </div>
+                              </div>
+                           )}
+
+                           {/* INCI Accordion */}
+                           {selectedProduct.inci && (
+                              <div className="border border-white/10 rounded-lg overflow-hidden bg-white/5 transition-colors hover:bg-white/10">
+                                 <button
+                                    onClick={() => toggleAccordion('inci')}
+                                    className="w-full flex items-center justify-between p-6 text-left"
+                                 >
+                                    <span className="text-sm uppercase tracking-widest text-maison-cream/90">Sastojci (INCI)</span>
+                                    {activeAccordion === 'inci' ? <Minus size={16} className="text-maison-gold" /> : <Plus size={16} className="text-maison-gold/50" />}
+                                 </button>
+                                 <div className={`overflow-hidden transition-all duration-500 ease-in-out ${activeAccordion === 'inci' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                                    <div className="p-6 pt-0 text-[10px] md:text-xs text-maison-cream/50 font-mono leading-relaxed uppercas tracking-wide">
+                                       {selectedProduct.inci}
+                                    </div>
+                                 </div>
+                              </div>
+                           )}
+
+                        </div>
+
+                     </div>
+
+                     {/* Sticky Footer CTA */}
+                     <div className="sticky bottom-0 left-0 w-full p-6 md:p-8 bg-gradient-to-t from-[#0F0A08] via-[#0F0A08] to-transparent z-20 border-t border-white/5 backdrop-blur-sm mt-auto">
+                        <button className="w-full py-5 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs md:text-sm transition-colors duration-300 flex items-center justify-center gap-3">
+                           Dodaj u Korpu <ArrowUpRight size={16} />
+                        </button>
+                     </div>
+
+                  </div>
+
+               </div>
+            </div>
+         )}
+
       </section>
    );
 };

@@ -6,6 +6,11 @@ export interface Product {
   description: string;
   image: string;
   features: string[];
+  longDescription?: string;
+  usage?: string;
+  benefits?: string[];
+  inci?: string;
+  isLimited?: boolean;
 }
 
 export interface NavigationItem {
