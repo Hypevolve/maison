@@ -147,43 +147,46 @@ export const ProductShowcase: React.FC = () => {
 
                {/* Backdrop - Click to Close */}
                <div
-                  className="absolute inset-0 bg-black/60 backdrop-blur-md animate-fade-in"
+                  className="absolute inset-0 bg-black/80 backdrop-blur-md animate-fade-in"
                   onClick={() => setSelectedProduct(null)}
                ></div>
 
                {/* Drawer Container */}
                <div className="relative w-full lg:w-[75vw] max-w-[1400px] h-full bg-[#0F0A08] shadow-2xl animate-slide-in-right flex flex-col lg:flex-row overflow-hidden border-l border-white/5">
 
-                  {/* Close Button - Sticky/Always visible */}
+                  {/* Close Button - Always visible */}
                   <button
                      onClick={() => setSelectedProduct(null)}
-                     className="absolute top-6 right-6 lg:left-6 lg:right-auto z-50 p-3 rounded-full bg-black/20 backdrop-blur-md border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all"
+                     className="absolute top-6 right-6 z-[60] p-3 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white/90 hover:text-white hover:bg-white/20 transition-all"
                   >
                      <X size={20} />
                   </button>
 
-                  {/* LEFT COLUMN: Visuals (Sticky on Desktop, Top on Mobile) */}
-                  <div className="relative w-full lg:w-[45%] h-[40vh] lg:h-full lg:order-1 bg-[#15100E]">
+                  {/* LEFT COLUMN: Visuals */}
+                  {/* Desktop: Full Height / Mobile: Top 35% */}
+                  <div className="relative w-full lg:w-[45%] h-[35vh] lg:h-full lg:order-1 bg-[#15100E] flex-shrink-0">
                      <img
                         src={selectedProduct.image}
                         alt={selectedProduct.name}
                         className="w-full h-full object-cover opacity-90"
                      />
-                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-60"></div>
+                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-80 lg:opacity-60"></div>
                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0F0A08] hidden lg:block"></div>
                   </div>
 
-                  {/* RIGHT COLUMN: Content (Scrollable) */}
-                  <div className="relative w-full lg:w-[55%] h-full flex flex-col lg:order-2 bg-[#0F0A08] overflow-y-auto custom-scrollbar">
+                  {/* RIGHT COLUMN: Content (Flex Column) */}
+                  {/* Desktop: Full Height / Mobile: Remaining Height */}
+                  <div className="relative w-full lg:w-[55%] h-[65vh] lg:h-full flex flex-col lg:order-2 bg-[#0F0A08]">
 
-                     <div className="p-8 md:p-16 lg:p-24 pb-32">
+                     {/* Scrollable Content Area */}
+                     <div className="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-12 lg:p-20">
 
                         {/* Header */}
-                        <div className="mb-12 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                           <span className="inline-block px-3 py-1 mb-6 border border-maison-gold/30 rounded-full text-[10px] uppercase tracking-widest text-maison-gold bg-maison-gold/5">
+                        <div className="mb-10 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                           <span className="inline-block px-3 py-1 mb-4 border border-maison-gold/30 rounded-full text-[10px] uppercase tracking-widest text-maison-gold bg-maison-gold/5">
                               {selectedProduct.category}
                            </span>
-                           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-maison-cream leading-[1.1] mb-4">
+                           <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl text-maison-cream leading-[1.1] mb-3">
                               {selectedProduct.name}
                            </h2>
                            <p className="font-serif text-2xl text-maison-gold italic">
@@ -192,13 +195,13 @@ export const ProductShowcase: React.FC = () => {
                         </div>
 
                         {/* The Ritual (Description) */}
-                        <div className="mb-16 space-y-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                           <h3 className="text-xs uppercase tracking-ultra text-white/40 mb-4 border-b border-white/5 pb-2">Ritual</h3>
-                           <p className="text-lg md:text-xl text-maison-cream/90 font-light leading-relaxed font-serif">
+                        <div className="mb-12 space-y-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                           <h3 className="text-[10px] uppercase tracking-ultra text-white/40 mb-2 border-b border-white/5 pb-2">Ritual</h3>
+                           <p className="text-base md:text-lg text-maison-cream/90 font-light leading-relaxed font-serif">
                               {selectedProduct.description}
                            </p>
                            {selectedProduct.longDescription && (
-                              <p className="text-maison-cream/60 font-light leading-relaxed">
+                              <p className="text-sm md:text-base text-maison-cream/60 font-light leading-relaxed">
                                  {selectedProduct.longDescription}
                               </p>
                            )}
@@ -206,15 +209,15 @@ export const ProductShowcase: React.FC = () => {
 
                         {/* Benefits Grid */}
                         {selectedProduct.benefits && (
-                           <div className="mb-16 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                              <h3 className="text-xs uppercase tracking-ultra text-white/40 mb-6 border-b border-white/5 pb-2">Benefiti</h3>
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                           <div className="mb-12 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                              <h3 className="text-[10px] uppercase tracking-ultra text-white/40 mb-4 border-b border-white/5 pb-2">Benefiti</h3>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                  {selectedProduct.benefits.map((benefit, i) => (
-                                    <div key={i} className="flex items-start gap-4">
-                                       <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 text-maison-gold text-xs">
+                                    <div key={i} className="flex items-start gap-3">
+                                       <div className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 text-maison-gold text-[10px]">
                                           {i + 1}
                                        </div>
-                                       <span className="text-maison-cream/80 font-light text-sm pt-1.5">{benefit}</span>
+                                       <span className="text-maison-cream/80 font-light text-xs md:text-sm pt-1">{benefit}</span>
                                     </div>
                                  ))}
                               </div>
@@ -222,20 +225,20 @@ export const ProductShowcase: React.FC = () => {
                         )}
 
                         {/* Accordions (Usage & INCI) */}
-                        <div className="space-y-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                        <div className="space-y-3 pb-8 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
 
                            {/* Usage Accordion */}
                            {selectedProduct.usage && (
                               <div className="border border-white/10 rounded-lg overflow-hidden bg-white/5 transition-colors hover:bg-white/10">
                                  <button
                                     onClick={() => toggleAccordion('usage')}
-                                    className="w-full flex items-center justify-between p-6 text-left"
+                                    className="w-full flex items-center justify-between p-5 text-left"
                                  >
-                                    <span className="text-sm uppercase tracking-widest text-maison-cream/90">Način Upotrebe</span>
-                                    {activeAccordion === 'usage' ? <Minus size={16} className="text-maison-gold" /> : <Plus size={16} className="text-maison-gold/50" />}
+                                    <span className="text-xs uppercase tracking-widest text-maison-cream/90">Način Upotrebe</span>
+                                    {activeAccordion === 'usage' ? <Minus size={14} className="text-maison-gold" /> : <Plus size={14} className="text-maison-gold/50" />}
                                  </button>
                                  <div className={`overflow-hidden transition-all duration-500 ease-in-out ${activeAccordion === 'usage' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-                                    <div className="p-6 pt-0 text-maison-cream/70 font-light text-sm leading-relaxed">
+                                    <div className="p-5 pt-0 text-maison-cream/70 font-light text-sm leading-relaxed">
                                        {selectedProduct.usage}
                                     </div>
                                  </div>
@@ -247,13 +250,13 @@ export const ProductShowcase: React.FC = () => {
                               <div className="border border-white/10 rounded-lg overflow-hidden bg-white/5 transition-colors hover:bg-white/10">
                                  <button
                                     onClick={() => toggleAccordion('inci')}
-                                    className="w-full flex items-center justify-between p-6 text-left"
+                                    className="w-full flex items-center justify-between p-5 text-left"
                                  >
-                                    <span className="text-sm uppercase tracking-widest text-maison-cream/90">Sastojci (INCI)</span>
-                                    {activeAccordion === 'inci' ? <Minus size={16} className="text-maison-gold" /> : <Plus size={16} className="text-maison-gold/50" />}
+                                    <span className="text-xs uppercase tracking-widest text-maison-cream/90">Sastojci (INCI)</span>
+                                    {activeAccordion === 'inci' ? <Minus size={14} className="text-maison-gold" /> : <Plus size={14} className="text-maison-gold/50" />}
                                  </button>
                                  <div className={`overflow-hidden transition-all duration-500 ease-in-out ${activeAccordion === 'inci' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-                                    <div className="p-6 pt-0 text-[10px] md:text-xs text-maison-cream/50 font-mono leading-relaxed uppercas tracking-wide">
+                                    <div className="p-5 pt-0 text-[10px] text-maison-cream/50 font-mono leading-relaxed uppercase tracking-wide">
                                        {selectedProduct.inci}
                                     </div>
                                  </div>
@@ -264,10 +267,10 @@ export const ProductShowcase: React.FC = () => {
 
                      </div>
 
-                     {/* Sticky Footer CTA */}
-                     <div className="sticky bottom-0 left-0 w-full p-6 md:p-8 bg-gradient-to-t from-[#0F0A08] via-[#0F0A08] to-transparent z-20 border-t border-white/5 backdrop-blur-sm mt-auto">
-                        <button className="w-full py-5 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs md:text-sm transition-colors duration-300 flex items-center justify-center gap-3">
-                           Dodaj u Korpu <ArrowUpRight size={16} />
+                     {/* Fixed Footer CTA (Flex Item) */}
+                     <div className="w-full p-6 bg-[#0F0A08] border-t border-white/10 z-20 flex-shrink-0">
+                        <button className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3">
+                           Naruči <ArrowUpRight size={16} />
                         </button>
                      </div>
 
