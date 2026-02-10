@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { PRODUCTS } from '../constants';
 import { ArrowUpRight, X, Plus, Minus, Droplets, FlaskConical } from 'lucide-react';
 import { Product } from '../types';
@@ -139,12 +140,12 @@ export const ProductShowcase: React.FC = () => {
 
                                  <div className="flex items-center justify-between w-full pt-2">
                                     <span className="font-serif text-3xl text-maison-gold italic">{product.price} BAM</span>
-                                    <button aria-label={`Naručite ${product.name}`} className="group/btn relative overflow-hidden px-8 py-4 border border-maison-gold/20 hover:border-maison-gold/50 transition-colors duration-500">
+                                    <Link to="/contact" aria-label={`Naručite ${product.name}`} className="group/btn relative overflow-hidden px-8 py-4 border border-maison-gold/20 hover:border-maison-gold/50 transition-colors duration-500 block">
                                        <span className="absolute inset-0 bg-maison-gold/10 transform scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
                                        <span className="relative z-10 flex items-center gap-4 text-[10px] uppercase tracking-ultra text-maison-gold group-hover/btn:text-white">
                                           Naručite <ArrowUpRight size={14} />
                                        </span>
-                                    </button>
+                                    </Link>
                                  </div>
                               </div>
                            </div>
@@ -310,9 +311,9 @@ export const ProductShowcase: React.FC = () => {
 
                      {/* Fixed Footer CTA */}
                      <div className="w-full p-6 bg-[#0F0A08] border-t border-white/10 flex-shrink-0">
-                        <button className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3">
+                        <Link to="/contact" className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3">
                            Naručite <ArrowUpRight size={16} />
-                        </button>
+                        </Link>
                      </div>
 
                   </div>

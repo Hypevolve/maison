@@ -6,7 +6,6 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Sastojci', href: '#ingredients' },
   { label: 'Journal', href: '/journal' },
   { label: 'Kontakt', href: '/contact' },
-  { label: 'Privatni Klijent', href: '#footer' },
 ];
 
 export const PRODUCTS: Product[] = [

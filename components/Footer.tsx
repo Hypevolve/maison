@@ -34,10 +34,10 @@ export const Footer: React.FC = () => {
                <div className="lg:col-span-2">
                   <h4 className="text-maison-gold text-xs uppercase tracking-ultra mb-8 font-semibold">Butik</h4>
                   <ul className="space-y-4 text-sm font-normal text-maison-cream/70">
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Njega Kože</a></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Visoka Parfimerija</a></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Poklon Setovi</a></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Putna Pakovanja</a></li>
+                     <li><Link to="/#collection" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Njega Kože</Link></li>
+                     <li><Link to="/#collection" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Njega Kose</Link></li>
+                     <li><Link to="/#collection" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Poklon Setovi</Link></li>
+                     <li><Link to="/contact" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naručite</Link></li>
                   </ul>
                </div>
 
@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
                      <li><Link to="/about" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naše Naslijeđe</Link></li>
                      <li><Link to="/contact" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Kontakt</Link></li>
                      <li><Link to="/journal" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Journal</Link></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Press Room</a></li>
+                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Za Medije</a></li>
                   </ul>
                </div>
 

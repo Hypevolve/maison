@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingBag } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_ITEMS } from '../constants';
 
@@ -64,11 +64,11 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          {/* Cart */}
-          <button className="flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors">
-            <span className="hidden md:inline-block text-[10px] uppercase tracking-ultra font-medium">Korpa (0)</span>
-            <ShoppingBag size={18} strokeWidth={0.75} />
-          </button>
+          {/* Contact Link */}
+          <Link to="/contact" className="flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors">
+            <span className="hidden md:inline-block text-[10px] uppercase tracking-ultra font-medium">Kontakt</span>
+            <Mail size={18} strokeWidth={0.75} />
+          </Link>
 
         </div>
       </nav>
