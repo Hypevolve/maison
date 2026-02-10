@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
    return (
@@ -44,9 +45,9 @@ export const Footer: React.FC = () => {
                <div className="lg:col-span-2">
                   <h4 className="text-maison-gold text-xs uppercase tracking-ultra mb-8 font-semibold">Maison</h4>
                   <ul className="space-y-4 text-xs font-light text-maison-cream/60">
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naše Naslijeđe</a></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Laboratorija</a></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Održivost</a></li>
+                     <li><Link to="/about" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naše Naslijeđe</Link></li>
+                     <li><Link to="/contact" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Kontakt</Link></li>
+                     <li><Link to="/journal" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Journal</Link></li>
                      <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Press Room</a></li>
                   </ul>
                </div>
