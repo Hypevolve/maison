@@ -126,11 +126,12 @@ html.lenis body {
 /* Custom Cursor Styles */
 @layer utilities {
   .cursor-dot {
-    @apply fixed top-0 left-0 w-2 h-2 bg-maison-gold rounded-full pointer-events-none z-[99999] mix-blend-difference;
+    @apply fixed top-0 left-0 w-2 h-2 bg-maison-gold rounded-full pointer-events-none z-[99999];
+    filter: drop-shadow(0 0 3px rgba(230, 198, 139, 0.6));
   }
 
   .cursor-ring {
-    @apply fixed top-0 left-0 w-8 h-8 border border-maison-gold rounded-full pointer-events-none z-[99998] mix-blend-difference transition-transform duration-100 ease-out;
+    @apply fixed top-0 left-0 w-8 h-8 border border-maison-gold/70 rounded-full pointer-events-none z-[99998] transition-transform duration-100 ease-out;
   }
 }
 
