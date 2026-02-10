@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 export const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -66,7 +67,7 @@ export const Hero: React.FC = () => {
         <div className="mt-12 md:mt-20 flex flex-col md:flex-row items-center gap-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
 
           {/* Primary Creative Button - Square/Rectangular */}
-          <a href="#collection" className="group relative px-10 py-5 transition-all duration-500">
+          <Link to="/#collection" className="group relative px-10 py-5 transition-all duration-500">
             {/* Rectangular Background */}
             <div className="absolute inset-0 border border-maison-gold/40 bg-maison-gold/5 backdrop-blur-sm group-hover:bg-maison-gold/10 group-hover:border-maison-gold transition-all duration-500 ease-out"></div>
 
@@ -74,13 +75,13 @@ export const Hero: React.FC = () => {
             <span className="relative z-10 text-[11px] uppercase tracking-[0.2em] text-maison-gold group-hover:text-white transition-colors">
               Otkrijte Ritual
             </span>
-          </a>
+          </Link>
 
           {/* Secondary Link */}
-          <a href="#story" className="group flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-maison-cream/60 hover:text-maison-gold transition-colors">
+          <Link to="/about" className="group flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-maison-cream/60 hover:text-maison-gold transition-colors">
             <span>Naša Priča</span>
             <span className="w-8 h-[1px] bg-maison-gold/30 group-hover:w-12 group-hover:bg-maison-gold transition-all duration-300"></span>
-          </a>
+          </Link>
         </div>
 
       </div>

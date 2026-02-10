@@ -19,7 +19,7 @@ export const About: React.FC = () => {
 
 const SectionDivider = () => (
     <div className="h-[40vh] bg-[#0F0A08] flex items-center justify-center relative z-20 border-t border-white/5">
-        <Link to="/" className="group flex flex-col items-center gap-6">
+        <Link to="/#collection" className="group flex flex-col items-center gap-6">
             <p className="text-maison-cream/25 text-[10px] uppercase tracking-[0.3em]">Otkrijte našu kolekciju</p>
             <div className="w-[1px] h-16 bg-maison-gold/30 group-hover:h-24 transition-all duration-500"></div>
             <span className="font-serif text-3xl md:text-5xl text-maison-cream group-hover:text-maison-gold transition-colors italic">
