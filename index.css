@@ -126,11 +126,11 @@ html.lenis body {
 /* Custom Cursor Styles */
 @layer utilities {
   .cursor-dot {
-    @apply fixed top-0 left-0 w-2 h-2 bg-maison-gold rounded-full pointer-events-none z-[9999] mix-blend-difference;
+    @apply fixed top-0 left-0 w-2 h-2 bg-maison-gold rounded-full pointer-events-none z-[99999] mix-blend-difference;
   }
 
   .cursor-ring {
-    @apply fixed top-0 left-0 w-8 h-8 border border-maison-gold rounded-full pointer-events-none z-[9998] mix-blend-difference transition-transform duration-100 ease-out;
+    @apply fixed top-0 left-0 w-8 h-8 border border-maison-gold rounded-full pointer-events-none z-[99998] mix-blend-difference transition-transform duration-100 ease-out;
   }
 }
 
@@ -145,16 +145,6 @@ html.lenis body {
   select {
     cursor: none;
   }
-}
-
-/* Product Detail Drawer — restore cursor & hide chatbot */
-.product-detail-open .product-detail-drawer,
-.product-detail-drawer,
-.product-detail-drawer *,
-.product-detail-drawer a,
-.product-detail-drawer button,
-.product-detail-drawer input {
-  cursor: auto !important;
 }
 
 /* Hide chatbot launcher when product detail is open */
