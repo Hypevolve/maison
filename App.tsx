@@ -17,6 +17,7 @@ import { PostEditor } from './pages/Admin/Blog/PostEditor';
 import { Home } from './pages/Home';
 import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
+import { About } from './pages/About';
 
 // Lazy load debug dashboard to not bloat main bundle
 const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
@@ -35,6 +36,7 @@ const App: React.FC = () => {
             <Route index element={<Home />} />
             <Route path="journal" element={<Blog />} />
             <Route path="journal/:slug" element={<BlogDetail />} />
+            <Route path="about" element={<About />} />
           </Route>
 
           {/* Admin Routes */}

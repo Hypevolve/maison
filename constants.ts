@@ -2,7 +2,7 @@ import { Product, NavigationItem, Testimonial } from './types';
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Kolekcija', href: '#collection' },
-  { label: 'Naša Priča', href: '#story' },
+  { label: 'Naša Priča', href: '/about' },
   { label: 'Sastojci', href: '#ingredients' },
   { label: 'Journal', href: '/journal' },
   { label: 'Privatni Klijent', href: '#footer' },
