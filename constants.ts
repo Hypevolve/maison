@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
     price: 750,
     description: 'Ovaj duet je više od nege.\n\nTo je ritual tihe elegancije, spoj senzualnosti i tehnologije, dizajniran da osnaži svakodnevni trenutak i pretvori ga u luksuzni doživljaj.',
     longDescription: 'Ovaj duet nije samo nega — to je ritual luksuza i sofisticiranosti.\n\nSvilenkasta krema za lice obogaćena peptidima, hijaluronskom kiselinom i pullulanom zaglađuje kožu, pruža hidrataciju i nežnu zaštitu od urbanih izazova. Ružina voda donosi trenutni osećaj svežine i mekoće.\n\nLuksuzni eliksir za kosu, sa arganovim, makadamija i jojoba uljima stvara pramenove koje je zadovoljstvo dodirnuti: sjajne, mekane i savršeno glatke.\n\nDiskretan, sofisticiran miris prati oba proizvoda — nenametljiv, ali nezaboravan, ostavljajući trajni osećaj tihe elegancije.\n\nZa kožu i kosu koje izgledaju negovano, besprekorno i luksuzno u svakom trenutku.\n\nDiskretan luksuz. Besprekorne teksture.\nZa sve koji biraju kvalitet, osećaj i sofisticiranost u svakom dodiru.',
-    image: '/images/Limited-Edition.png',
+    image: '/images/Limited-V2.png',
     features: ['Tiha Elegancija', 'Besprekorne Teksture', 'Vidljiva Nega'],
     isLimited: true,
     benefits: [
