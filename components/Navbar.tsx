@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mail } from 'lucide-react';
+import { Mail, ShoppingBag } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION_ITEMS } from '../constants';
+import { useCart } from '../contexts/CartContext';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const ticking = useRef(false);
+  const { cartCount, openCart } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,11 +66,26 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          {/* Contact Link */}
-          <Link to="/contact" className="flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors">
-            <span className="hidden md:inline-block text-[10px] uppercase tracking-ultra font-medium">Kontakt</span>
-            <Mail size={18} strokeWidth={0.75} />
-          </Link>
+          {/* Contact and Cart Links */}
+          <div className="flex items-center space-x-6 md:space-x-8">
+            <Link to="/contact" className="hidden md:flex items-center space-x-3 text-maison-cream hover:text-maison-gold transition-colors">
+              <span className="text-[10px] uppercase tracking-ultra font-medium">Kontakt</span>
+              <Mail size={18} strokeWidth={0.75} />
+            </Link>
+            
+            <button 
+              onClick={openCart}
+              className="relative flex items-center text-maison-cream hover:text-maison-gold transition-colors"
+              aria-label="Kupovina"
+            >
+              <ShoppingBag size={20} strokeWidth={1} />
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 bg-maison-gold text-[#0F0A08] text-[9px] font-bold h-4 min-w-[16px] px-1 flex items-center justify-center rounded-full">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
 
         </div>
       </nav>

@@ -9,6 +9,8 @@ import '@fontsource/montserrat/500.css';
 
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { CartProvider } from './contexts/CartContext';
+import { Toaster } from 'sonner';
 import { PublicLayout } from './components/PublicLayout';
 import { AdminLayout } from './components/AdminLayout';
 import { Login } from './pages/Admin/Login';
@@ -19,6 +21,9 @@ import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
+import { Checkout } from './pages/Checkout';
+import { CheckoutSuccess } from './pages/CheckoutSuccess';
+import { CheckoutCancel } from './pages/CheckoutCancel';
 
 // Lazy load debug dashboard to not bloat main bundle
 const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
@@ -30,8 +35,21 @@ const App: React.FC = () => {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <CustomCursor />
-        <Routes>
+        <CartProvider>
+          <CustomCursor />
+          <Toaster 
+            position="bottom-right" 
+            theme="dark" 
+            toastOptions={{
+              className: 'font-serif tracking-wide',
+              style: {
+                background: '#1C120F',
+                color: '#F7F2EA',
+                borderColor: 'rgba(230, 198, 139, 0.2)'
+              }
+            }}
+          />
+          <Routes>
           {/* Public Routes */}
           <Route path="/" element={<PublicLayout />}>
             <Route index element={<Home />} />
@@ -39,6 +57,9 @@ const App: React.FC = () => {
             <Route path="journal/:slug" element={<BlogDetail />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="checkout" element={<Checkout />} />
+            <Route path="checkout/success" element={<CheckoutSuccess />} />
+            <Route path="checkout/cancel" element={<CheckoutCancel />} />
           </Route>
 
           {/* Admin Routes */}
@@ -53,6 +74,7 @@ const App: React.FC = () => {
           {/* Hidden Debug Route */}
           <Route path="/admin/debug" element={<React.Suspense fallback={<div>Loading...</div>}><DebugDashboard /></React.Suspense>} />
         </Routes>
+        </CartProvider>
       </AuthProvider>
     </ErrorBoundary>
   );
