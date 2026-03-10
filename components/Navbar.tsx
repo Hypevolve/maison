@@ -36,7 +36,7 @@ export const Navbar: React.FC = () => {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isScrolled
-          ? 'py-4 bg-maison-dark/90 backdrop-blur-sm md:bg-maison-dark/80 md:backdrop-blur-md'
+          ? 'bg-maison-overlay/90 backdrop-blur-lg py-4 md:py-5'
           : 'py-8 md:py-12 bg-transparent'
           }`}
       >

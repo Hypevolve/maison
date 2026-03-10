@@ -62,7 +62,7 @@ export const ProductShowcase: React.FC = () => {
    };
 
    return (
-      <section id="collection" className="relative py-32 md:py-48 overflow-hidden bg-[#0F0A08]">
+      <section id="collection" className="relative py-32 md:py-48 overflow-hidden bg-maison-dark">
 
          {/* Decorative vertical line */}
          <div className="absolute top-0 left-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-maison-gold/10 to-transparent hidden lg:block"></div>
@@ -98,7 +98,7 @@ export const ProductShowcase: React.FC = () => {
                                  loading="lazy"
                                  className="w-full h-full object-cover transition-all duration-[2s] ease-in-out group-hover:scale-110 group-hover:grayscale-0 grayscale-[20%]"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-80"></div>
+                              <div className="absolute inset-0 bg-gradient-to-t from-maison-dark via-transparent to-transparent opacity-80"></div>
 
                            </div>
                         </div>
@@ -108,7 +108,7 @@ export const ProductShowcase: React.FC = () => {
                            ? 'lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-32 lg:-ml-16'
                            : 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-32 lg:-mr-16'
                            }`}>
-                           <div className={`backdrop-blur-2xl bg-[#15100E]/90 border p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)] ${product.isLimited ? 'border-maison-gold/40 bg-[#1C120F]/95' : 'border-maison-gold/10'}`}>
+                           <div className={`backdrop-blur-2xl bg-maison-surface/90 border p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)] ${product.isLimited ? 'border-maison-gold/40 bg-maison-charcoal/95' : 'border-maison-gold/10'}`}>
 
                               <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-maison-gold/40"></div>
                               <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-maison-gold/40"></div>
@@ -187,7 +187,7 @@ export const ProductShowcase: React.FC = () => {
                ></div>
 
                {/* Drawer */}
-               <div className="relative w-full lg:w-[75vw] max-w-[1400px] h-full bg-[#0F0A08] shadow-2xl animate-slide-in-right flex flex-col lg:flex-row border-l border-white/5">
+               <div className="relative w-full lg:w-[75vw] max-w-[1400px] h-full bg-maison-dark shadow-2xl animate-slide-in-right flex flex-col lg:flex-row border-l border-white/5">
 
                   {/* Close Button */}
                   <button
@@ -198,18 +198,18 @@ export const ProductShowcase: React.FC = () => {
                   </button>
 
                   {/* LEFT: Image */}
-                  <div className="relative w-full lg:w-[45%] h-[35vh] lg:h-full flex-shrink-0 bg-[#15100E]">
+                  <div className="relative w-full lg:w-[45%] h-[35vh] lg:h-full flex-shrink-0 bg-maison-surface">
                      <img
                         src={selectedProduct.image}
                         alt={selectedProduct.name}
                         className="w-full h-full object-cover opacity-90"
                      />
-                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-80 lg:opacity-60"></div>
-                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0F0A08] hidden lg:block"></div>
+                     <div className="absolute inset-0 bg-gradient-to-t from-maison-dark via-transparent to-transparent opacity-80 lg:opacity-60"></div>
+                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-maison-dark hidden lg:block"></div>
                   </div>
 
                   {/* RIGHT: Content */}
-                  <div className="relative w-full lg:w-[55%] flex flex-col flex-1 min-h-0 bg-[#0F0A08]">
+                  <div className="relative w-full lg:w-[55%] flex flex-col flex-1 min-h-0 bg-maison-dark">
 
                      {/* Scrollable Area */}
                      <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
@@ -325,10 +325,10 @@ export const ProductShowcase: React.FC = () => {
                      </div>
 
                      {/* Fixed Footer CTA */}
-                     <div className="w-full p-6 bg-[#0F0A08] border-t border-white/10 flex-shrink-0">
+                     <div className="w-full p-6 bg-maison-dark border-t border-white/10 flex-shrink-0">
                         <button 
                            onClick={(e) => handleAddToCart(e, selectedProduct)}
-                           className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3"
+                           className="w-full py-4 bg-maison-gold hover:bg-white text-maison-dark font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3"
                         >
                            Dodaj u košaricu <ArrowUpRight size={16} />
                         </button>

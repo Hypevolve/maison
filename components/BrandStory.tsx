@@ -28,7 +28,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
    reversed = false
 }) => {
    return (
-      <section className="relative py-32 md:py-48 bg-[#0F0A08] overflow-hidden">
+      <section className="relative py-32 md:py-48 bg-maison-dark overflow-hidden">
 
          {/* Shared Atmospheric Elements */}
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-maison-gold/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen opacity-40"></div>
@@ -53,12 +53,12 @@ export const StorySection: React.FC<StorySectionProps> = ({
                         className="w-full h-full object-cover transition-transform duration-[2s] hover:scale-105"
                      />
                      {/* Cinematic Overlay to blend with dark background */}
-                     <div className="absolute inset-0 bg-gradient-to-t from-[#0F0A08] via-transparent to-transparent opacity-60"></div>
+                     <div className="absolute inset-0 bg-gradient-to-t from-maison-dark via-transparent to-transparent opacity-60"></div>
                      <div className="absolute inset-0 border border-maison-gold/10"></div>
                   </div>
 
                   {/* Floating Name Tag */}
-                  <div className={`absolute -bottom-6 bg-[#15100E] border border-maison-gold/20 p-6 shadow-xl hidden md:block ${reversed ? '-left-6' : '-right-6'}`}>
+                  <div className={`absolute -bottom-6 bg-maison-surface border border-maison-gold/20 p-6 shadow-xl hidden md:block ${reversed ? '-left-6' : '-right-6'}`}>
                      <span className="block text-maison-gold text-[10px] uppercase tracking-ultra mb-1">{badgeText}</span>
                      <span className="font-serif text-2xl text-maison-cream italic">{badgeTitle}</span>
                   </div>
@@ -66,7 +66,7 @@ export const StorySection: React.FC<StorySectionProps> = ({
 
                {/* Right Column: Story in Glass Card */}
                <div className={`lg:col-span-7 reveal-section delay-200 ${reversed ? 'lg:order-1' : ''}`}>
-                  <div className="backdrop-blur-2xl bg-[#15100E]/90 border border-maison-gold/10 p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                  <div className="backdrop-blur-2xl bg-maison-surface/90 border border-maison-gold/10 p-8 md:p-12 lg:p-16 relative shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
 
                      {/* Decorative Corners */}
                      <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-maison-gold/40"></div>

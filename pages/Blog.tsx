@@ -90,8 +90,8 @@ export const Blog = () => {
     if (errorMsg) {
         return (
             <div className="min-h-screen bg-maison-dark flex flex-col justify-center items-center text-center px-6">
-                <h2 className="text-2xl text-red-400 mb-4 font-serif">Greška pri učitavanju</h2>
-                <pre className="text-red-300 text-sm">{errorMsg}</pre>
+            <h2 className="text-2xl text-maison-amber mb-4 font-serif">Greška pri učitavanju</h2>
+            <pre className="text-maison-amber/60 text-sm">{errorMsg}</pre>
             </div>
         );
     }

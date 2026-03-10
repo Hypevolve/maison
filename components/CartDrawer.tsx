@@ -14,13 +14,16 @@ export const CartDrawer: React.FC = () => {
     if (isCartOpen) {
       lenis?.stop();
       document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('cart-open');
     } else {
       lenis?.start();
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('cart-open');
     }
     return () => {
       lenis?.start();
       document.body.style.overflow = '';
+      document.documentElement.classList.remove('cart-open');
     };
   }, [isCartOpen, lenis]);
 
@@ -49,7 +52,7 @@ export const CartDrawer: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-[#1C120F] border-l border-white/5 shadow-2xl z-[9999] flex flex-col"
+            className="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-maison-charcoal border-l border-white/5 shadow-2xl z-[9999] flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-white/5">
@@ -80,7 +83,7 @@ export const CartDrawer: React.FC = () => {
                 </div>
               ) : (
                 items.map((item) => (
-                  <div key={item.id} className="flex gap-4 p-4 border border-white/5 rounded-xl bg-white/[0.02] relative group">
+                  <div key={item.id} className="flex gap-4 p-4 border border-white/5 rounded-xl bg-white/[0.02] relative group cursor-default">
                     <button
                       onClick={() => removeFromCart(item.id)}
                       className="absolute top-4 right-4 text-white/20 hover:text-red-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all rounded-full hover:bg-white/5 p-1"
@@ -88,7 +91,7 @@ export const CartDrawer: React.FC = () => {
                     >
                       <Trash2 size={16} />
                     </button>
-                    <div className="w-20 h-24 flex-shrink-0 bg-[#0F0A08] rounded-md overflow-hidden border border-white/5">
+                    <div className="w-20 h-24 flex-shrink-0 bg-maison-dark rounded-md overflow-hidden border border-white/5">
                       <img src={item.image} alt={item.name} className="w-full h-full object-cover opacity-80" />
                     </div>
                     <div className="flex flex-col justify-between flex-1 py-1">
@@ -104,7 +107,7 @@ export const CartDrawer: React.FC = () => {
                         <div className="flex items-center gap-3 border border-white/10 rounded-full px-2 py-1 bg-black/20">
                           <button
                             onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="text-white/40 hover:text-white transition-colors p-1"
+                            className="text-white/40 hover:text-white transition-colors p-1 cursor-pointer disabled:cursor-not-allowed"
                             disabled={item.quantity <= 1}
                           >
                             <Minus size={12} />
@@ -114,7 +117,7 @@ export const CartDrawer: React.FC = () => {
                           </span>
                           <button
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="text-white/40 hover:text-white transition-colors p-1"
+                            className="text-white/40 hover:text-white transition-colors p-1 cursor-pointer"
                           >
                             <Plus size={12} />
                           </button>
@@ -131,15 +134,14 @@ export const CartDrawer: React.FC = () => {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="p-6 border-t border-white/5 bg-[#0F0A08]">
+              <div className="p-6 border-t border-white/5 bg-maison-dark">
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-maison-cream/70 text-sm tracking-wide">Ukupno:</span>
                   <span className="font-serif text-3xl text-maison-gold italic">{cartTotal} BAM</span>
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300"
-                >
+                  className="w-full py-4 bg-maison-gold hover:bg-white text-maison-dark font-medium tracking-widest uppercase text-xs transition-colors duration-300 cursor-pointer">
                   Na naplatu
                 </button>
               </div>

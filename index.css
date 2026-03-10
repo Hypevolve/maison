@@ -2,13 +2,16 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Colors */
+  /* Brand Colors */
   --color-maison-dark: #0F0A08;
   --color-maison-charcoal: #1C120F;
+  --color-maison-surface: #15100E;
+  --color-maison-overlay: #0F0C0A;
   --color-maison-gold: #E6C68B;
   --color-maison-gold-dim: #9C7A48;
   --color-maison-amber: #D48C45;
   --color-maison-cream: #F7F2EA;
+  --color-maison-cream-bright: #FFF0D4;
   --color-maison-stone: #A89F91;
 
   /* Fonts */
@@ -19,6 +22,7 @@
   --tracking-tightest: -0.05em;
   --tracking-widest: 0.15em;
   --tracking-ultra: 0.25em;
+  --tracking-section: 0.3em;   /* Section eyebrow labels */
 
   /* Animations */
   --animate-fade-in-up: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -161,6 +165,22 @@ html.product-detail-open select {
 
 html.product-detail-open .cursor-dot,
 html.product-detail-open .cursor-ring {
+  display: none !important;
+}
+
+/* When cart drawer is open: restore native cursor and hide custom cursor */
+html.cart-open,
+html.cart-open body,
+html.cart-open a,
+html.cart-open button,
+html.cart-open input,
+html.cart-open textarea,
+html.cart-open select {
+  cursor: auto !important;
+}
+
+html.cart-open .cursor-dot,
+html.cart-open .cursor-ring {
   display: none !important;
 }
 

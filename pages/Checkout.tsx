@@ -117,112 +117,198 @@ export const Checkout: React.FC = () => {
   if (items.length === 0) return null;
 
   return (
-    <div className="min-h-screen bg-[#0F0A08] pt-32 pb-24 text-maison-cream">
-      <div className="max-w-6xl mx-auto px-6">
-        
-        <button 
+    <div className="min-h-screen bg-maison-dark pt-32 pb-24 text-maison-cream selection:bg-maison-gold selection:text-maison-dark">
+
+      {/* Atmospheric glow */}
+      <div className="fixed top-0 right-0 w-[50vw] h-[50vw] bg-maison-gold/3 rounded-full blur-[160px] pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
+
+        <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-maison-gold hover:text-white transition-colors text-sm font-light mb-12"
+          className="flex items-center gap-2 text-maison-gold hover:text-maison-cream transition-colors text-xs uppercase tracking-ultra font-medium mb-12"
         >
-          <ArrowLeft size={16} /> Nazad
+          <ArrowLeft size={14} /> Nazad
         </button>
 
-        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-maison-cream mb-12">Zaključenje narudžbe</h1>
+        {/* Page heading */}
+        <div className="mb-16">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="w-8 h-[1px] bg-maison-gold/40" />
+            <span className="text-maison-gold text-[10px] uppercase tracking-section font-medium">Završetak kupovine</span>
+          </div>
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-maison-cream font-light italic">Zaključenje narudžbe</h1>
+        </div>
 
-        <div className="flex flex-col lg:flex-row gap-16">
-          
-          {/* Form Section */}
+        <div className="flex flex-col lg:flex-row gap-16 items-start">
+
+          {/* ── Form Section ── */}
           <div className="flex-1">
-            <h2 className="text-xl font-serif text-maison-gold mb-6 border-b border-white/10 pb-4">Podaci o dostavi</h2>
-            
-            <form id="checkout-form" onSubmit={handlePayment} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Ime</label>
-                  <input required name="firstName" value={formData.firstName} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="text" />
+            <h2 className="text-[9px] uppercase tracking-section text-maison-gold mb-8 pb-4 border-b border-maison-gold/15">
+              Podaci o dostavi
+            </h2>
+
+            <form id="checkout-form" onSubmit={handlePayment} className="space-y-8">
+              {/* Name */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Ime</label>
+                  <input
+                    required
+                    name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    type="text"
+                    placeholder="Vaše ime"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Prezime</label>
-                  <input required name="lastName" value={formData.lastName} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="text" />
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Prezime</label>
+                  <input
+                    required
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    type="text"
+                    placeholder="Vaše prezime"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Email adresa</label>
-                  <input required name="email" value={formData.email} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="email" />
+              {/* Contact */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Email adresa</label>
+                  <input
+                    required
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    type="email"
+                    placeholder="vas@email.com"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Broj telefona</label>
-                  <input required name="phone" value={formData.phone} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="tel" />
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Broj telefona</label>
+                  <input
+                    required
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    type="tel"
+                    placeholder="+387 XX XXX XXX"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-[10px] uppercase tracking-widest text-white/50">Adresa (Ulica i kućni broj)</label>
-                <input required name="address" value={formData.address} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="text" />
+              {/* Address */}
+              <div>
+                <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Adresa (Ulica i kućni broj)</label>
+                <input
+                  required
+                  name="address"
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  type="text"
+                  placeholder="Npr. Ulica bb, br. 1"
+                  className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Grad</label>
-                  <input required name="city" value={formData.city} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="text" />
+              {/* City + ZIP */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Grad</label>
+                  <input
+                    required
+                    name="city"
+                    value={formData.city}
+                    onChange={handleInputChange}
+                    type="text"
+                    placeholder="Vaš grad"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest text-white/50">Poštanski broj</label>
-                  <input required name="zip" value={formData.zip} onChange={handleInputChange} className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream focus:outline-none focus:border-maison-gold transition-colors" type="text" />
+                <div>
+                  <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">Poštanski broj</label>
+                  <input
+                    required
+                    name="zip"
+                    value={formData.zip}
+                    onChange={handleInputChange}
+                    type="text"
+                    placeholder="78000"
+                    className="w-full bg-transparent border-b border-white/10 hover:border-white/20 focus:border-maison-gold/60 py-3 text-sm text-maison-cream outline-none transition-all duration-500 placeholder-maison-cream/20"
+                  />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-[10px] uppercase tracking-widest text-white/50">Država</label>
-                <input readOnly value="Bosna i Hercegovina" className="w-full bg-white/5 border border-white/10 p-4 text-maison-cream/50 cursor-not-allowed" type="text" />
-                <p className="text-[10px] text-white/40 mt-1 italic">Trenutno dostavljamo samo na teritoriji Bosne i Hercegovine.</p>
+              {/* Country (read-only) */}
+              <div>
+                <label className="text-[9px] uppercase tracking-section text-maison-stone block mb-4">
+                  Država <span className="text-maison-cream/20 normal-case">(dostava samo u BiH)</span>
+                </label>
+                <input
+                  readOnly
+                  value="Bosna i Hercegovina"
+                  type="text"
+                  className="w-full bg-transparent border-b border-white/5 py-3 text-sm text-maison-cream/40 cursor-not-allowed outline-none"
+                />
               </div>
             </form>
           </div>
 
-          {/* Order Summary */}
-          <div className="w-full lg:w-[400px]">
-            <div className="bg-[#1C120F] border border-white/5 p-8 sticky top-32">
-              <h2 className="text-xl font-serif text-maison-gold mb-8">Sažetak narudžbe</h2>
-              
-              <div className="space-y-6 mb-8">
+          {/* ── Order Summary ── */}
+          <div className="w-full lg:w-[420px] flex-shrink-0">
+            <div className="bg-maison-charcoal border border-white/5 p-8 sticky top-32 relative">
+              {/* Decorative corners */}
+              <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-maison-gold/30" />
+              <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-maison-gold/30" />
+
+              <h2 className="text-[9px] uppercase tracking-section text-maison-gold mb-8 pb-4 border-b border-maison-gold/15">
+                Sažetak narudžbe
+              </h2>
+
+              <div className="space-y-5 mb-8">
                 {items.map(item => (
-                  <div key={item.id} className="flex justify-between items-start">
-                    <div>
-                      <span className="text-maison-cream font-light text-sm block">{item.name}</span>
+                  <div key={item.id} className="flex justify-between items-start gap-4">
+                    <div className="min-w-0">
+                      <span className="text-maison-cream font-light text-sm block truncate">{item.name}</span>
                       <span className="text-white/40 text-xs">Količina: {item.quantity}</span>
                     </div>
-                    <span className="text-maison-cream font-serif">{item.price * item.quantity} BAM</span>
+                    <span className="text-maison-cream font-serif flex-shrink-0">{item.price * item.quantity} BAM</span>
                   </div>
                 ))}
               </div>
 
               <div className="border-t border-white/10 pt-6 mb-8 space-y-4">
-                <div className="flex justify-between items-center text-white/60 text-sm">
+                <div className="flex justify-between items-center text-maison-cream/50 text-sm font-light">
                   <span>Međuzbir</span>
                   <span>{cartTotal} BAM</span>
                 </div>
-                <div className="flex justify-between items-center text-white/60 text-sm">
+                <div className="flex justify-between items-center text-maison-cream/50 text-sm font-light">
                   <span>Dostava</span>
                   <span>Besplatna</span>
                 </div>
-                <div className="flex justify-between items-center text-maison-cream font-serif text-xl pt-4 border-t border-white/5">
-                  <span>Ukupno</span>
-                  <span className="text-maison-gold italic text-2xl">{cartTotal} BAM</span>
+                <div className="flex justify-between items-center pt-4 border-t border-white/5">
+                  <span className="text-maison-cream font-light text-sm">Ukupno</span>
+                  <span className="text-maison-gold font-serif italic text-2xl">{cartTotal} BAM</span>
                 </div>
               </div>
 
-              <button 
+              <button
                 form="checkout-form"
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-4 bg-maison-gold hover:bg-white text-[#0F0A08] font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-maison-gold hover:bg-white text-maison-dark font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isProcessing ? (
-                  <span className="flex items-center gap-2 relative">
-                    <span className="w-4 h-4 border-2 border-[#0F0A08]/20 border-t-[#0F0A08] rounded-full animate-spin"></span>
+                  <span className="flex items-center gap-2">
+                    <span className="w-4 h-4 border-2 border-maison-dark/20 border-t-maison-dark rounded-full animate-spin" />
                     Slanje...
                   </span>
                 ) : (
@@ -232,10 +318,8 @@ export const Checkout: React.FC = () => {
                 )}
               </button>
 
-              <div className="mt-6 flex flex-col items-center gap-2 text-[10px] text-white/40 uppercase tracking-widest text-center">
-                <div className="flex justify-center items-center gap-1.5 opacity-60">
-                  <Lock size={12} /> Sigurno plaćanje putem CorvusPay
-                </div>
+              <div className="mt-5 flex items-center justify-center gap-1.5 text-[10px] text-white/30 uppercase tracking-widest">
+                <Lock size={11} /> Sigurno plaćanje putem CorvusPay
               </div>
             </div>
           </div>

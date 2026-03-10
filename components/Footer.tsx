@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
    return (
-      <footer id="footer" className="relative pt-16 pb-12 border-t border-maison-gold/5 overflow-hidden bg-[#0F0A08]">
+      <footer id="footer" className="relative pt-16 pb-12 border-t border-maison-gold/5 overflow-hidden bg-maison-dark">
 
          <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
 
@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
                   </p>
                   <div className="flex gap-4">
                      {['Instagram', 'WeChat', 'LinkedIn'].map(social => (
-                        <a key={social} href="#" aria-label={`Posjetite naš ${social} profil`} className="w-12 h-12 rounded-full border border-maison-gold/30 flex items-center justify-center text-maison-cream/80 hover:text-[#0F0A08] hover:bg-maison-gold hover:border-maison-gold hover:shadow-[0_0_20px_rgba(230,198,139,0.3)] transition-all duration-300 text-xs group">
+                        <a key={social} href="#" aria-label={`Posjetite naš ${social} profil`} className="w-12 h-12 rounded-full border border-maison-gold/30 flex items-center justify-center text-maison-cream/80 hover:text-maison-dark hover:bg-maison-gold hover:border-maison-gold hover:shadow-[0_0_20px_rgba(230,198,139,0.3)] transition-all duration-300 text-xs group">
                            <span className="group-hover:scale-110 transition-transform">{social[0]}</span>
                         </a>
                      ))}
@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
                {/* Links Column 2 */}
                <div className="lg:col-span-2">
                   <h4 className="text-maison-gold text-xs uppercase tracking-ultra mb-8 font-semibold">Maison</h4>
-                  <ul className="space-y-4 text-xs font-light text-maison-cream/60">
+                  <ul className="space-y-4 text-sm font-light text-maison-cream/70">
                      <li><Link to="/about" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naše Naslijeđe</Link></li>
                      <li><Link to="/contact" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Kontakt</Link></li>
                      <li><Link to="/journal" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Journal</Link></li>
@@ -75,9 +75,9 @@ export const Footer: React.FC = () => {
             {/* Massive Logo */}
             <div className="w-full flex justify-center border-t border-maison-gold/10 pt-16 md:pt-24 relative overflow-hidden">
                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[200px] bg-maison-gold/5 blur-[100px] rounded-full pointer-events-none"></div>
-               <h1 className="font-serif text-[18vw] leading-none text-transparent bg-clip-text bg-gradient-to-b from-maison-gold/20 to-transparent select-none pointer-events-none tracking-tight opacity-50 mix-blend-overlay">
+               <p aria-hidden="true" className="font-serif text-[18vw] leading-none text-transparent bg-clip-text bg-gradient-to-b from-maison-gold/20 to-transparent select-none pointer-events-none tracking-tight opacity-50 mix-blend-overlay">
                   MAISON
-               </h1>
+               </p>
             </div>
 
             <div className="flex flex-col md:flex-row justify-between items-center mt-12 text-[10px] uppercase tracking-ultra text-maison-cream/50 gap-6 text-center md:text-left">
