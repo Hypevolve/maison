@@ -15,17 +15,17 @@ import { OrderStatusBadge } from './components/OrderStatusBadge';
 
 const DONUT_COLORS = {
   PENDING: '#E6C68B',
-  COMPLETED: '#34d399',
-  CANCELLED: '#f87171',
-  REFUNDED: '#fbbf24',
+  COMPLETED: '#10b981',
+  CANCELLED: '#ef4444',
+  REFUNDED: '#f59e0b',
 };
 
 const CustomBarTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-maison-charcoal border border-white/10 rounded-lg p-3 text-xs shadow-xl">
-      <p className="text-maison-stone mb-1">{label}</p>
-      <p className="text-maison-gold font-medium">{payload[0].value.toFixed(2)} BAM</p>
+    <div className="bg-maison-charcoal/80 backdrop-blur-md border border-white/10 rounded-lg p-3 text-xs shadow-2xl relative">
+      <p className="text-maison-stone mb-1 font-medium tracking-wide">{label}</p>
+      <p className="text-maison-gold font-serif italic text-sm">{payload[0].value.toFixed(2)} BAM</p>
     </div>
   );
 };
@@ -33,9 +33,9 @@ const CustomBarTooltip = ({ active, payload, label }: any) => {
 const CustomPieTooltip = ({ active, payload }: any) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-maison-charcoal border border-white/10 rounded-lg p-3 text-xs shadow-xl">
-      <p className="text-maison-cream font-medium">{payload[0].name}</p>
-      <p className="text-maison-stone">{payload[0].value} orders</p>
+    <div className="bg-maison-charcoal/80 backdrop-blur-md border border-white/10 rounded-lg p-3 text-xs shadow-2xl relative">
+      <p className="text-maison-cream font-medium tracking-wide mb-0.5">{payload[0].name}</p>
+      <p className="text-maison-stone font-light">{payload[0].value} narudžbi</p>
     </div>
   );
 };
@@ -44,12 +44,11 @@ export const Dashboard: React.FC = () => {
   const { stats, isLoading: statsLoading } = useOrderStats();
   const { products, isLoading: productsLoading } = useTopProducts();
   const { orders: recentOrders, isLoading: ordersLoading } = useOrders({ pageSize: 8 });
-
   const donutData = useMemo(() => [
-    { name: 'Pending', value: stats.pendingOrders, fill: DONUT_COLORS.PENDING },
-    { name: 'Completed', value: stats.completedOrders, fill: DONUT_COLORS.COMPLETED },
-    { name: 'Cancelled', value: stats.cancelledOrders, fill: DONUT_COLORS.CANCELLED },
-    { name: 'Refunded', value: stats.refundedOrders, fill: DONUT_COLORS.REFUNDED },
+    { name: 'U obradi', value: stats.pendingOrders, fill: DONUT_COLORS.PENDING },
+    { name: 'Završeno', value: stats.completedOrders, fill: DONUT_COLORS.COMPLETED },
+    { name: 'Otkazano', value: stats.cancelledOrders, fill: DONUT_COLORS.CANCELLED },
+    { name: 'Vraćeno', value: stats.refundedOrders, fill: DONUT_COLORS.REFUNDED },
   ].filter(d => d.value > 0), [stats]);
 
   const sparkRevenue = stats.revenueByDay.slice(-14).map(d => d.revenue);
@@ -62,17 +61,20 @@ export const Dashboard: React.FC = () => {
   }));
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12 pb-20 relative">
       {/* Header */}
-      <div>
-        <p className="text-[10px] uppercase tracking-section text-maison-gold mb-2">Overview</p>
-        <h1 className="font-serif text-3xl text-maison-cream italic">Dashboard</h1>
+      <div className="relative">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="w-10 h-[1px] bg-maison-gold/40" />
+          <p className="text-[10px] uppercase tracking-ultra text-maison-gold">Pregled analitike</p>
+        </div>
+        <h1 className="font-serif text-4xl md:text-5xl text-maison-cream italic font-light">Nadzorna ploča</h1>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
-          label="Total Revenue"
+          label="Ukupni prihod"
           value={`${stats.totalRevenue.toFixed(2)} BAM`}
           icon={<DollarSign size={18} />}
           sparklineData={sparkRevenue}
@@ -80,7 +82,7 @@ export const Dashboard: React.FC = () => {
           accent="gold"
         />
         <StatCard
-          label="Total Orders"
+          label="Ukupno narudžbi"
           value={stats.totalOrders}
           icon={<ShoppingCart size={18} />}
           sparklineData={sparkOrders}
@@ -88,14 +90,14 @@ export const Dashboard: React.FC = () => {
           accent="emerald"
         />
         <StatCard
-          label="Avg. Order Value"
+          label="Prosječna narudžba"
           value={`${stats.avgOrderValue.toFixed(2)} BAM`}
           icon={<TrendingUp size={18} />}
           isLoading={statsLoading}
           accent="gold"
         />
         <StatCard
-          label="Pending Orders"
+          label="Narudžbe u obradi"
           value={stats.pendingOrders}
           icon={<Clock size={18} />}
           isLoading={statsLoading}
@@ -110,19 +112,21 @@ export const Dashboard: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="xl:col-span-2 bg-maison-surface border border-white/5 rounded-xl p-6"
+          className="xl:col-span-2 bg-maison-surface/40 backdrop-blur-sm border border-white/5 rounded-xl p-8 relative group hover:border-maison-gold/20 transition-all duration-500"
         >
-          <div className="flex items-center justify-between mb-6">
+
+          
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <p className="text-[10px] uppercase tracking-section text-maison-stone mb-1">Revenue</p>
-              <h3 className="font-serif text-lg text-maison-cream italic">Last 30 Days</h3>
+              <p className="text-[10px] uppercase tracking-ultra text-maison-stone mb-2">Tok prihoda</p>
+              <h3 className="font-serif text-xl text-maison-cream italic font-light">Zadnjih 30 dana</h3>
             </div>
           </div>
           {statsLoading ? (
             <div className="h-48 animate-pulse bg-white/5 rounded-lg" />
           ) : chartData.every(d => d.revenue === 0) ? (
             <div className="h-48 flex items-center justify-center text-maison-stone text-sm">
-              No completed orders yet
+              Još nema završenih narudžbi
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={192}>
@@ -153,15 +157,17 @@ export const Dashboard: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.15 }}
-          className="bg-maison-surface border border-white/5 rounded-xl p-6"
+          className="bg-maison-surface/40 backdrop-blur-sm border border-white/5 rounded-xl p-8 relative group hover:border-maison-gold/20 transition-all duration-500"
         >
-          <p className="text-[10px] uppercase tracking-section text-maison-stone mb-1">Orders by Status</p>
-          <h3 className="font-serif text-lg text-maison-cream italic mb-4">Breakdown</h3>
+
+          
+          <p className="text-[10px] uppercase tracking-ultra text-maison-stone mb-2">Distribucija</p>
+          <h3 className="font-serif text-xl text-maison-cream italic font-light mb-6">Status narudžbi</h3>
 
           {statsLoading ? (
             <div className="h-40 animate-pulse bg-white/5 rounded-full mx-auto w-40" />
           ) : donutData.length === 0 ? (
-            <div className="h-40 flex items-center justify-center text-maison-stone text-sm">No orders yet</div>
+            <div className="h-40 flex items-center justify-center text-maison-stone text-sm">Još nema narudžbi</div>
           ) : (
             <ResponsiveContainer width="100%" height={180}>
               <PieChart>
@@ -191,7 +197,7 @@ export const Dashboard: React.FC = () => {
                 <div key={status} className="flex items-center justify-between text-[10px]">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
-                    <span className="text-maison-stone capitalize">{status.toLowerCase()}</span>
+                    <span className="text-maison-stone capitalize">{status === 'PENDING' ? 'U obradi' : status === 'COMPLETED' ? 'Završeno' : status === 'CANCELLED' ? 'Otkazano' : 'Vraćeno'}</span>
                   </div>
                   <span className="text-maison-cream font-medium">{count}</span>
                 </div>
@@ -208,15 +214,17 @@ export const Dashboard: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="bg-maison-surface border border-white/5 rounded-xl p-6"
+          className="bg-maison-surface/40 backdrop-blur-sm border border-white/5 rounded-xl p-8 relative group hover:border-maison-gold/20 transition-all duration-500"
         >
-          <div className="flex items-center justify-between mb-5">
+
+          
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <p className="text-[10px] uppercase tracking-section text-maison-stone mb-1">Shop</p>
-              <h3 className="font-serif text-lg text-maison-cream italic">Top Products</h3>
+              <p className="text-[10px] uppercase tracking-ultra text-maison-stone mb-2">Zalihe</p>
+              <h3 className="font-serif text-xl text-maison-cream italic font-light">Najbolji proizvodi</h3>
             </div>
             <Link to="/admin/products" className="text-[10px] uppercase tracking-section text-maison-gold hover:text-white transition-colors flex items-center gap-1">
-              View All <ArrowRight size={10} />
+              Vidi sve <ArrowRight size={10} />
             </Link>
           </div>
 
@@ -227,17 +235,20 @@ export const Dashboard: React.FC = () => {
               ))}
             </div>
           ) : products.length === 0 ? (
-            <p className="text-maison-stone text-sm text-center py-8">No sales data yet</p>
+            <p className="text-maison-stone text-sm text-center py-8">Još nema podataka o prodaji</p>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {products.map((p, i) => (
-                <div key={p.name} className="flex items-center gap-3 py-3 border-b border-white/5 last:border-0">
-                  <span className="text-[10px] font-medium text-maison-gold w-4">{i + 1}</span>
+                <div key={p.name} className="flex items-center gap-4 py-4 border-b border-white/5 last:border-0 hover:bg-white/[0.02] -mx-4 px-4 rounded-lg transition-all">
+                  <span className="text-[10px] font-medium text-maison-gold w-4 opacity-40">{i + 1}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-maison-cream font-light truncate">{p.name}</p>
-                    <p className="text-[10px] text-maison-stone">{p.units} units sold</p>
+                    <p className="text-sm text-maison-cream font-light truncate tracking-wide">{p.name}</p>
+                    <p className="text-[9px] uppercase tracking-ultra text-maison-stone mt-1">{p.units} prodanih jedinica</p>
                   </div>
-                  <span className="font-serif text-maison-gold italic text-sm shrink-0">{p.revenue.toFixed(0)} BAM</span>
+                  <div className="text-right shrink-0">
+                    <span className="font-serif text-maison-gold italic text-base">{p.revenue.toFixed(0)}</span>
+                    <span className="text-[9px] text-maison-stone ml-1">BAM</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -249,15 +260,17 @@ export const Dashboard: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="bg-maison-surface border border-white/5 rounded-xl p-6"
+          className="bg-maison-surface/40 backdrop-blur-sm border border-white/5 rounded-xl p-8 relative group hover:border-maison-gold/20 transition-all duration-500"
         >
-          <div className="flex items-center justify-between mb-5">
+
+          
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <p className="text-[10px] uppercase tracking-section text-maison-stone mb-1">Orders</p>
-              <h3 className="font-serif text-lg text-maison-cream italic">Recent</h3>
+              <p className="text-[10px] uppercase tracking-ultra text-maison-stone mb-2">Aktivnost</p>
+              <h3 className="font-serif text-xl text-maison-cream italic font-light">Nedavne narudžbe</h3>
             </div>
             <Link to="/admin/orders" className="text-[10px] uppercase tracking-section text-maison-gold hover:text-white transition-colors flex items-center gap-1">
-              View All <ArrowRight size={10} />
+              Vidi sve <ArrowRight size={10} />
             </Link>
           </div>
 
@@ -268,7 +281,7 @@ export const Dashboard: React.FC = () => {
               ))}
             </div>
           ) : recentOrders.length === 0 ? (
-            <p className="text-maison-stone text-sm text-center py-8">No orders yet</p>
+            <p className="text-maison-stone text-sm text-center py-8">Još nema narudžbi</p>
           ) : (
             <div className="space-y-2">
               {recentOrders.slice(0, 8).map(order => (

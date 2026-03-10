@@ -1,18 +1,20 @@
 import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Search, Download, ChevronLeft, ChevronRight,
+  Download, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { useOrders, OrderStatus, Order } from '../../../hooks/useOrders';
 import { OrderStatusBadge } from '../components/OrderStatusBadge';
 import { OrderDetail } from './OrderDetail';
+import { MaisonInput } from '../components/MaisonInput';
+
 
 const PAGE_SIZE = 20;
 const STATUSES: (OrderStatus | 'ALL')[] = ['ALL', 'PENDING', 'COMPLETED', 'CANCELLED', 'REFUNDED'];
 
 const exportCSV = (orders: Order[]) => {
   const rows = [
-    ['Order #', 'Date', 'Customer', 'Email', 'City', 'Items', 'Total (BAM)', 'Status'],
+    ['Broj narudžbe', 'Datum', 'Kupac', 'Email', 'Grad', 'Artikli', 'Ukupno (BAM)', 'Status'],
     ...orders.map(o => [
       o.order_number,
       new Date(o.created_at).toLocaleDateString('en-GB'),
@@ -29,7 +31,7 @@ const exportCSV = (orders: Order[]) => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `maison-orders-${new Date().toISOString().split('T')[0]}.csv`;
+  a.download = `maison-narudzbe-${new Date().toISOString().split('T')[0]}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 };
@@ -64,49 +66,57 @@ export const OrderList: React.FC = () => {
       {/* Header */}
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-section text-maison-gold mb-2">Shop</p>
-          <h1 className="font-serif text-3xl text-maison-cream italic">Orders</h1>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="w-8 h-[1px] bg-maison-gold/40" />
+            <p className="text-[10px] uppercase tracking-ultra text-maison-stone">Trgovina</p>
+          </div>
+          <h1 className="font-serif text-4xl text-maison-cream italic font-light">Narudžbe</h1>
         </div>
         <button
           onClick={() => exportCSV(orders)}
           className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-[10px] uppercase tracking-section text-maison-stone hover:text-maison-cream hover:border-white/30 transition-colors"
         >
           <Download size={13} />
-          Export CSV
+          Izvoz CSV
         </button>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row items-end gap-6 bg-maison-surface/30 backdrop-blur-sm border border-white/5 rounded-xl p-8 relative group hover:border-maison-gold/10 transition-all duration-500">
+
+        
         {/* Search */}
-        <div className="relative flex-1 max-w-sm">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-maison-stone" />
-          <input
-            type="text"
+        <div className="flex-1 max-w-sm">
+          <MaisonInput
             value={search}
             onChange={handleSearch}
-            placeholder="Search order, customer, email..."
-            className="w-full bg-maison-surface border border-white/5 rounded-lg pl-9 pr-4 py-2.5 text-xs text-maison-cream placeholder:text-maison-stone/40 outline-none focus:border-maison-gold/40 transition-colors"
+            placeholder="Traži broj, ime, email..."
+            label="Pretraga"
+            className="pl-0"
           />
         </div>
 
         {/* Date range */}
-        <input
-          type="date"
-          value={dateFrom}
-          onChange={e => { setDateFrom(e.target.value); setPage(1); }}
-          className="bg-maison-surface border border-white/5 rounded-lg px-3 py-2.5 text-xs text-maison-stone outline-none focus:border-maison-gold/40 transition-colors [color-scheme:dark]"
-        />
-        <input
-          type="date"
-          value={dateTo}
-          onChange={e => { setDateTo(e.target.value); setPage(1); }}
-          className="bg-maison-surface border border-white/5 rounded-lg px-3 py-2.5 text-xs text-maison-stone outline-none focus:border-maison-gold/40 transition-colors [color-scheme:dark]"
-        />
+        <div className="flex gap-4">
+          <MaisonInput
+            type="date"
+            value={dateFrom}
+            onChange={e => { setDateFrom(e.target.value); setPage(1); }}
+            label="Od"
+            className="[color-scheme:dark]"
+          />
+          <MaisonInput
+            type="date"
+            value={dateTo}
+            onChange={e => { setDateTo(e.target.value); setPage(1); }}
+            label="Do"
+            className="[color-scheme:dark]"
+          />
+        </div>
       </div>
 
       {/* Status Tabs */}
-      <div className="flex gap-1 border-b border-white/5 pb-0 -mb-2">
+      <div className="flex gap-1 border-b border-white/5 pb-0 mb-4">
         {STATUSES.map(s => (
           <button
             key={s}
@@ -117,14 +127,14 @@ export const OrderList: React.FC = () => {
                 : 'border-transparent text-maison-stone hover:text-maison-cream'
             }`}
           >
-            {s === 'ALL' ? 'All Orders' : s.toLowerCase()}
+            {s === 'ALL' ? 'Sve narudžbe' : s === 'PENDING' ? 'U obradi' : s === 'COMPLETED' ? 'Završeno' : s === 'CANCELLED' ? 'Otkazano' : 'Vraćeno'}
           </button>
         ))}
       </div>
 
       {/* Count */}
       <p className="text-[10px] text-maison-stone">
-        {isLoading ? 'Loading...' : `${totalCount} order${totalCount !== 1 ? 's' : ''} found`}
+        {isLoading ? 'Učitavanje...' : `Pronađeno narudžbi: ${totalCount}`}
       </p>
 
       {/* Error */}
@@ -135,13 +145,14 @@ export const OrderList: React.FC = () => {
       )}
 
       {/* Table */}
-      <div className="bg-maison-surface border border-white/5 rounded-xl overflow-hidden">
+      <div className="bg-maison-surface/40 backdrop-blur-sm border border-white/5 rounded-xl overflow-hidden relative group hover:border-maison-gold/10 transition-all duration-500">
+
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/5">
-                {['Order #', 'Date', 'Customer', 'Items', 'Total', 'Status', ''].map(col => (
-                  <th key={col} className="px-5 py-3.5 text-left text-[9px] uppercase tracking-section text-maison-stone font-medium first:pl-6 last:pr-6">
+              <tr className="border-b border-white/5 bg-white/[0.01]">
+                {['Broj narudžbe', 'Datum', 'Kupac', 'Artikli', 'Iznos', 'Status', ''].map(col => (
+                  <th key={col} className="px-6 py-5 text-left text-[9px] uppercase tracking-ultra text-maison-stone font-medium first:pl-8 last:pr-8">
                     {col}
                   </th>
                 ))}
@@ -161,7 +172,7 @@ export const OrderList: React.FC = () => {
               ) : orders.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-16 text-center text-maison-stone text-sm">
-                    No orders found
+                    Nema pronađenih narudžbi
                   </td>
                 </tr>
               ) : (
@@ -194,7 +205,7 @@ export const OrderList: React.FC = () => {
                     </td>
                     <td className="px-5 py-4">
                       <span className="text-[11px] text-maison-stone">
-                        {order.order_items?.reduce((s, i) => s + i.quantity, 0) ?? 0} item(s)
+                        {order.order_items?.reduce((s, i) => s + i.quantity, 0) ?? 0} artikal(a)
                       </span>
                     </td>
                     <td className="px-5 py-4">
@@ -205,7 +216,7 @@ export const OrderList: React.FC = () => {
                     </td>
                     <td className="px-5 py-4 pr-6">
                       <span className="text-[10px] text-maison-stone group-hover:text-maison-gold transition-colors">
-                        View →
+                        Pregled →
                       </span>
                     </td>
                   </motion.tr>
@@ -219,7 +230,7 @@ export const OrderList: React.FC = () => {
         {totalPages > 1 && (
           <div className="flex items-center justify-between px-6 py-4 border-t border-white/5">
             <span className="text-[10px] text-maison-stone">
-              Page {page} of {totalPages}
+              Stranica {page} od {totalPages}
             </span>
             <div className="flex items-center gap-2">
               <button

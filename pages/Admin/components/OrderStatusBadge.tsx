@@ -2,11 +2,11 @@ import React from 'react';
 import { OrderStatus } from '../../../hooks/useOrders';
 
 const STATUS_CONFIG: Record<OrderStatus | 'ALL', { label: string; className: string }> = {
-  ALL: { label: 'All', className: 'bg-white/10 text-maison-cream' },
-  PENDING: { label: 'Pending', className: 'bg-maison-gold/15 text-maison-gold border border-maison-gold/20' },
-  COMPLETED: { label: 'Completed', className: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20' },
-  CANCELLED: { label: 'Cancelled', className: 'bg-red-500/15 text-red-400 border border-red-500/20' },
-  REFUNDED: { label: 'Refunded', className: 'bg-amber-500/15 text-amber-400 border border-amber-500/20' },
+  ALL: { label: 'Sve', className: 'bg-white/5 text-maison-cream border border-white/5' },
+  PENDING: { label: 'U obradi', className: 'bg-[#E6C68B]/10 text-[#E6C68B]/90 border border-[#E6C68B]/20' },
+  COMPLETED: { label: 'Završeno', className: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/15' },
+  CANCELLED: { label: 'Otkazano', className: 'bg-rose-500/10 text-rose-400 border border-rose-500/15' },
+  REFUNDED: { label: 'Vraćeno', className: 'bg-amber-500/10 text-amber-400 border border-amber-500/15' },
 };
 
 interface OrderStatusBadgeProps {

@@ -48,18 +48,18 @@ export const Login = () => {
                     navigate('/admin/content');
                 }, 500);
             } else {
-                throw new Error('Access denied. Admin privileges required.');
+                throw new Error('Pristup odbijen. Potrebne su administratorske privilegije.');
             }
 
         } catch (err: any) {
             console.error('[Login] Error:', err);
 
-            let errorMessage = err.message || 'An error occurred during login';
+            let errorMessage = err.message || 'Došlo je do greške prilikom prijave';
 
             if (errorMessage.includes('AbortError') || errorMessage.includes('signal is aborted')) {
-                errorMessage = 'Connection Timeout. Please clear your browser cache/site data to remove stale Service Workers.';
+                errorMessage = 'Konekcija je istekla. Molimo očistite predmemoriju/podatke preglednika da uklonite zastarjele Service Workers.';
             } else if (errorMessage.includes('JSON')) {
-                errorMessage = 'Database sync error. Please check your network.';
+                errorMessage = 'Greška pri sinhronizaciji sa bazom podataka. Provjerite vašu mrežu.';
             }
 
             setError(errorMessage);
@@ -87,14 +87,14 @@ export const Login = () => {
 
                 {error && (
                     <div className="mb-8 p-4 bg-red-500/10 text-red-200 text-xs tracking-wide border border-red-500/20 backdrop-blur-sm">
-                        <p className="font-medium mb-1">Authentification Failed</p>
+                        <p className="font-medium mb-1">Neuspješna prijava</p>
                         {error}
                     </div>
                 )}
 
                 <form onSubmit={handleLogin} className="space-y-8">
                     <div className="group space-y-2">
-                        <label htmlFor="email" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Email Address</label>
+                        <label htmlFor="email" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Email adresa</label>
                         <input
                             id="email"
                             type="email"
@@ -106,7 +106,7 @@ export const Login = () => {
                         />
                     </div>
                     <div className="group space-y-2">
-                        <label htmlFor="password" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Password</label>
+                        <label htmlFor="password" className="block text-[10px] font-medium uppercase tracking-widest text-maison-stone group-focus-within:text-maison-gold transition-colors">Lozinka</label>
                         <input
                             id="password"
                             type="password"
@@ -126,11 +126,11 @@ export const Login = () => {
                         {loading ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                <span>Verifying...</span>
+                                <span>Provjera...</span>
                             </>
                         ) : (
                             <>
-                                <span>Enter Dashboard</span>
+                                <span>Uđi na nadzornu ploču</span>
                                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                             </>
                         )}
@@ -139,7 +139,7 @@ export const Login = () => {
 
                 <div className="mt-16 text-center">
                     <a href="/" className="text-[10px] text-maison-stone hover:text-maison-gold transition-colors uppercase tracking-widest">
-                        Return to Website
+                        Povratak na web stranicu
                     </a>
                 </div>
             </div>

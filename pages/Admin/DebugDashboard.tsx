@@ -51,11 +51,11 @@ const DebugDashboard: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-black text-green-400 p-8 font-mono overflow-auto">
-            <h1 className="text-2xl mb-4 border-b border-green-800 pb-2">MAISON SYSTEM DIAGNOSTICS</h1>
+            <h1 className="text-2xl mb-4 border-b border-green-800 pb-2">MAISON SISTEMSKA DIJAGNOSTIKA</h1>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                    <h2 className="text-white mb-2">STATUS: {loading ? 'RUNNING...' : 'COMPLETE'}</h2>
+                    <h2 className="text-white mb-2">STATUS: {loading ? 'U TOKU...' : 'ZAVRŠENO'}</h2>
 
                     <pre className="bg-gray-900 p-4 rounded border border-green-900 text-xs overflow-x-auto">
                         {JSON.stringify(report, null, 2)}
@@ -66,24 +66,24 @@ const DebugDashboard: React.FC = () => {
                             onClick={runDiagnostics}
                             className="px-4 py-2 bg-blue-900 text-white hover:bg-blue-700"
                         >
-                            Re-Run Test
+                            Ponovi test
                         </button>
 
                         <button
                             onClick={() => nuker()}
                             className="px-4 py-2 bg-red-900 text-white hover:bg-red-700 animate-pulse"
                         >
-                            NUKE LOCAL STATE (Fix Login)
+                            OBRIŠI LOKALNO STANJE (Popravi prijavu)
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <h2 className="text-white mb-2">TROUBLESHOOTING GUIDE</h2>
+                    <h2 className="text-white mb-2">VODIČ ZA RJEŠAVANJE PROBLEMA</h2>
                     <ul className="text-sm space-y-2 text-gray-400">
-                        <li><strong className="text-white">DB Connection Failed?</strong> Check if your IP is blocked or if RLS policies are preventing anonymous access.</li>
-                        <li><strong className="text-white">Auth Loop?</strong> Click "NUKE LOCAL STATE". This clears all local tokens.</li>
-                        <li><strong className="text-white">Service Worker Count {'>'} 0?</strong> This is bad locally. Nuke it.</li>
+                        <li><strong className="text-white">Veza s bazom nije uspjela?</strong> Provjerite da li je vaša IP blokirana ili RLS politike sprječavaju anonimni pristup.</li>
+                        <li><strong className="text-white">Petlja autentifikacije?</strong> Kliknite "OBRIŠI LOKALNO STANJE". Ovo briše sve lokalne tokene.</li>
+                        <li><strong className="text-white">Broj Service Workera {'>'} 0?</strong> Ovo je loše za lokalno okruženje. Obriši.</li>
                     </ul>
                 </div>
             </div>
