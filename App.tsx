@@ -16,6 +16,11 @@ import { AdminLayout } from './components/AdminLayout';
 import { Login } from './pages/Admin/Login';
 import { PostList } from './pages/Admin/Blog/PostList';
 import { PostEditor } from './pages/Admin/Blog/PostEditor';
+
+// Lazy load admin shop pages
+const Dashboard = React.lazy(() => import('./pages/Admin/Dashboard').then(m => ({ default: m.Dashboard })));
+const OrderList = React.lazy(() => import('./pages/Admin/Orders/OrderList').then(m => ({ default: m.OrderList })));
+const ProductList = React.lazy(() => import('./pages/Admin/Products/ProductList').then(m => ({ default: m.ProductList })));
 import { Home } from './pages/Home';
 import { Blog } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
@@ -65,10 +70,12 @@ const App: React.FC = () => {
           {/* Admin Routes */}
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<PostList />} />
+            <Route index element={<React.Suspense fallback={<div className="min-h-screen bg-maison-dark" />}><Dashboard /></React.Suspense>} />
             <Route path="content" element={<PostList />} />
             <Route path="content/new" element={<PostEditor />} />
             <Route path="content/edit/:id" element={<PostEditor />} />
+            <Route path="orders" element={<React.Suspense fallback={<div className="min-h-screen bg-maison-dark" />}><OrderList /></React.Suspense>} />
+            <Route path="products" element={<React.Suspense fallback={<div className="min-h-screen bg-maison-dark" />}><ProductList /></React.Suspense>} />
           </Route>
 
           {/* Hidden Debug Route */}
