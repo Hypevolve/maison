@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const WIDTH = 1080;
@@ -31,6 +32,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === '--input' || arg === '-i') args.input = argv[++i];
     else if (arg === '--out' || arg === '-o') args.out = argv[++i];
+    else if (arg === '--images-dir') args.imagesDir = argv[++i];
+    else if (arg === '--texts') args.texts = argv[++i];
     else if (arg === '--allow-any-count') args.requireTen = false;
     else if (arg === '--help' || arg === '-h') args.help = true;
   }
@@ -41,6 +44,7 @@ function usage() {
   return `
 Usage:
   node scripts/generate-carousel.mjs --input <file.json> --out <output-dir>
+  node scripts/generate-carousel.mjs --texts <slides.txt|slides.json> --images-dir <folder> --out <output-dir>
 
 Generates:
   - premium Maison-branded carousel images (PNG only)
@@ -56,6 +60,13 @@ Input format:
     "Slide text 2"
   ]
 }
+
+TXT texts format:
+  - One slide per paragraph (separated by empty line)
+  - Example:
+      Kruna koja se ne nasljeđuje, već zaslužuje.
+
+      Luksuz nije status. Luksuz je standard koji biraš svaki dan.
 
 Advanced optional fields:
 {
@@ -136,6 +147,38 @@ async function resolveImagePool(inputPool) {
   return resolved;
 }
 
+async function loadImagePoolFromDir(imagesDir) {
+  if (!imagesDir) return [];
+  const absDir = path.resolve(process.cwd(), imagesDir);
+  const entries = await fs.readdir(absDir, { withFileTypes: true });
+  const allowed = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .filter((name) => allowed.has(path.extname(name).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((name) => path.join(imagesDir, name));
+}
+
+async function loadSlidesFromTextsFile(textsPath) {
+  if (!textsPath) return [];
+  const absPath = path.resolve(process.cwd(), textsPath);
+  const ext = path.extname(absPath).toLowerCase();
+  const raw = await fs.readFile(absPath, 'utf8');
+
+  if (ext === '.json') {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed.slides)) return parsed.slides;
+    throw new Error('Texts JSON must be an array or contain a "slides" array.');
+  }
+
+  return raw
+    .split(/\n\s*\n+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+}
+
 function pickHighlightPhrase(title) {
   const clean = normalizeWhitespace(title);
   if (!clean) return '';
@@ -203,7 +246,7 @@ function buildSlide(rawSlide, index, defaults) {
   const poolImage = pool.length > 0 ? pool[index % pool.length] : '';
   const image = normalizeImageRef(source.image ?? defaults.defaultImage ?? poolImage);
   const { titleSize, bodySize } = computeSizes(title, body, layout);
-
+  const imagePosition = normalizeWhitespace(source.imagePosition ?? '50% 50%');
   return {
     eyebrow: normalizeWhitespace(source.eyebrow ?? defaults.eyebrow ?? 'Banja Luka • 2026'),
     title,
@@ -214,19 +257,20 @@ function buildSlide(rawSlide, index, defaults) {
     footerRight: normalizeWhitespace(source.footerRight ?? 'Maison de MS'),
     brand: normalizeWhitespace(defaults.brand ?? 'Maison de MS'),
     image,
+    imagePosition,
     layout,
     titleSize,
     bodySize,
   };
 }
 
-function fontFaceCss() {
-  const montserrat300 = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2')}`;
-  const montserrat400 = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2')}`;
-  const montserrat500 = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2')}`;
-  const cormorant400 = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2')}`;
-  const cormorant400i = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2')}`;
-  const cormorant600 = `file://${path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2')}`;
+function fontFaceCss(fontResolver = (fontPath) => `file://${fontPath}`) {
+  const montserrat300 = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-300-normal.woff2'));
+  const montserrat400 = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2'));
+  const montserrat500 = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2'));
+  const cormorant400 = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2'));
+  const cormorant400i = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2'));
+  const cormorant600 = fontResolver(path.resolve(process.cwd(), 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2'));
 
   return `
     @font-face { font-family: "Montserrat"; src: url("${montserrat300}") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
@@ -254,7 +298,10 @@ function decorateTitle(title, highlight) {
   return `${escapeHtml(title)} <span class="highlight">${escapeHtml(highlight)}</span>`;
 }
 
-function buildSlideHtml(slide, slideIndex, totalSlides) {
+function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
+  const fontResolver = typeof options.fontResolver === 'function'
+    ? options.fontResolver
+    : (fontPath) => `file://${fontPath}`;
   const titleHtml = decorateTitle(normalizeWhitespace(slide.title), normalizeWhitespace(slide.highlight));
   const body = escapeHtml(slide.body);
   const eyebrow = escapeHtml(slide.eyebrow);
@@ -267,6 +314,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides) {
 
   const hasImage = Boolean(slide.image);
   const imageStyle = hasImage ? `style="background-image:url('${slide.image}');"` : '';
+  const imagePosition = escapeHtml(slide.imagePosition || '50% 50%');
 
   return `<!doctype html>
 <html lang="en">
@@ -274,7 +322,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=${WIDTH}, initial-scale=1.0" />
     <style>
-      ${fontFaceCss()}
+      ${fontFaceCss(fontResolver)}
       :root {
         --maison-dark: #0F0A08;
         --maison-charcoal: #1C120F;
@@ -320,7 +368,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides) {
         inset: 0;
         opacity: 0.18;
         background-size: cover;
-        background-position: center;
+        background-position: ${imagePosition};
         filter: saturate(0.6) contrast(1.1);
         transform: scale(1.04);
       }
@@ -471,7 +519,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides) {
         position: absolute;
         inset: 0;
         background-size: cover;
-        background-position: center;
+        background-position: ${imagePosition};
         filter: saturate(0.9);
       }
 
@@ -690,16 +738,20 @@ async function ensureDir(dir) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (args.help || !args.input || !args.out) {
+  if (args.help || !args.out || (!args.input && !args.texts)) {
     console.log(usage());
     process.exit(args.help ? 0 : 1);
   }
 
-  const inputPath = path.resolve(process.cwd(), args.input);
   const outDir = path.resolve(process.cwd(), args.out);
-  const raw = await fs.readFile(inputPath, 'utf8');
-  const data = JSON.parse(raw);
-  const rawSlides = Array.isArray(data.slides) ? data.slides : [];
+  const data = args.input
+    ? JSON.parse(await fs.readFile(path.resolve(process.cwd(), args.input), 'utf8'))
+    : {};
+
+  const fileSlides = await loadSlidesFromTextsFile(args.texts);
+  const rawSlides = fileSlides.length > 0
+    ? fileSlides
+    : (Array.isArray(data.slides) ? data.slides : []);
 
   if (rawSlides.length === 0) {
     throw new Error('Input JSON must contain a non-empty "slides" array.');
@@ -709,7 +761,10 @@ async function main() {
     throw new Error(`Expected exactly ${REQUIRED_SLIDES} slides, received ${rawSlides.length}. Use --allow-any-count to bypass.`);
   }
 
-  const imagePoolInput = Array.isArray(data.imagePool) ? data.imagePool : undefined;
+  const dirImages = await loadImagePoolFromDir(args.imagesDir);
+  const imagePoolInput = dirImages.length > 0
+    ? dirImages
+    : (Array.isArray(data.imagePool) ? data.imagePool : undefined);
   const imagePool = await resolveImagePool(imagePoolInput);
 
   const defaults = {
@@ -747,7 +802,15 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err instanceof Error ? err.message : String(err));
-  process.exit(1);
-});
+export {
+  buildSlide,
+  buildSlideHtml,
+  materializeImageSrc,
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  });
+}

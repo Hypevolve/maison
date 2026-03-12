@@ -32,3 +32,8 @@ out-test/
 out/
 carousel-generated/
 generated/
+carousel-output/
+carousel-output-from-json/
+carousel-output-studio/
+public/images/carousel-studio/
+.firecrawl/

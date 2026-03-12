@@ -1,0 +1,29 @@
+{
+  "brand": "Maison de MS",
+  "website": "www.maisondems.com",
+  "imagePool": [
+    "public/images/hero.webp",
+    "public/images/founder.webp",
+    "public/images/serum.webp",
+    "public/images/cream.webp",
+    "public/images/MS-Serum.png",
+    "public/images/MS-Cream.png"
+  ],
+  "slides": [
+    "Kruna koja se ne nasljeđuje, već zaslužuje.",
+    "Luksuz nije status. Luksuz je standard koji biraš svaki dan.",
+    "U srcu svake formule je ravnoteža nauke i prirode.",
+    "Svaki ritual počinje od trenutka kada usporiš i vratiš fokus sebi.",
+    "Tekstura, miris i osjećaj na koži nisu slučajnost. To je dizajnirano iskustvo.",
+    "Naša filozofija je jednostavna: manje buke, više kvaliteta.",
+    "Njega ne treba da bude komplikovana. Treba da bude dosljedna i precizna.",
+    "Biramo sastojke koji imaju svrhu, ne samo marketing priču.",
+    "Kada znaš šta tvojoj koži treba, rezultat postaje predvidiv.",
+    {
+      "text": "Vrijeme je za vaš Maison ritual. Pišite nam i dobijte personalizovanu preporuku.",
+      "cta": "Kontakt",
+      "footerLeft": "info@maisonms.com",
+      "footerRight": "✶ ✶ ✶"
+    }
+  ]
+}

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "type-check": "tsc --noEmit",
-    "carousel:generate": "node scripts/generate-carousel.mjs --out carousel-generated"
+    "carousel:generate": "node scripts/generate-carousel.mjs",
+    "carousel:studio": "node scripts/carousel-studio.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.11",
