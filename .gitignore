@@ -27,3 +27,8 @@ dist-ssr
 playwright-report/
 test-results/
 
+# Carousel outputs
+out-test/
+out/
+carousel-generated/
+generated/

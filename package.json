@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "carousel:generate": "node scripts/generate-carousel.mjs --out carousel-generated"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.2.11",
