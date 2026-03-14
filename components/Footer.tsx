@@ -1,8 +1,13 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Instagram, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
+   const socialLinks = [
+      { name: 'Instagram', href: 'https://www.instagram.com/maison_de_ms', icon: Instagram },
+      { name: 'Facebook', href: 'https://www.facebook.com/people/Maison-de-MS/61579688871560/', icon: Facebook },
+   ];
+
    return (
       <footer id="footer" className="relative pt-16 pb-12 border-t border-maison-gold/5 overflow-hidden bg-maison-dark">
 
@@ -22,9 +27,16 @@ export const Footer: React.FC = () => {
                      Koncipirano u srcu Banja Luke, stvoreno za istančane poznavaoce širom sveta.
                   </p>
                   <div className="flex gap-4">
-                     {['Instagram', 'WeChat', 'LinkedIn'].map(social => (
-                        <a key={social} href="#" aria-label={`Posjetite naš ${social} profil`} className="w-12 h-12 rounded-full border border-maison-gold/30 flex items-center justify-center text-maison-cream/80 hover:text-maison-dark hover:bg-maison-gold hover:border-maison-gold hover:shadow-[0_0_20px_rgba(230,198,139,0.3)] transition-all duration-300 text-xs group">
-                           <span className="group-hover:scale-110 transition-transform">{social[0]}</span>
+                     {socialLinks.map(social => (
+                        <a 
+                           key={social.name} 
+                           href={social.href} 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           aria-label={`Posjetite naš ${social.name} profil`} 
+                           className="w-12 h-12 rounded-full border border-maison-gold/30 flex items-center justify-center text-maison-cream/80 hover:text-maison-dark hover:bg-maison-gold hover:border-maison-gold hover:shadow-[0_0_20px_rgba(230,198,139,0.3)] transition-all duration-300 group"
+                        >
+                           <social.icon size={18} strokeWidth={1.5} className="group-hover:scale-110 transition-transform" />
                         </a>
                      ))}
                   </div>

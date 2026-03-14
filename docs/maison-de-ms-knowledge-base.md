@@ -223,10 +223,8 @@ Tri ulja, tri kontinenta, jedna filozofija — negovati bez ostatka. Arganovo ul
 - **Opis:** Za medijske upite, intervjue i press materijale. Press kit dostupan na zahtjev.
 
 ### Društvene Mreže
-- Instagram: @maison_de_ms
-- Facebook: Maison de MS
-- LinkedIn
-
+- Instagram: [maison_de_ms](https://www.instagram.com/maison_de_ms)
+- Facebook: [Maison de MS](https://www.facebook.com/people/Maison-de-MS/61579688871560/)
 ---
 
 ## 7. Često Postavljana Pitanja (FAQ)
