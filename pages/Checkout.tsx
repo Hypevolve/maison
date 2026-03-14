@@ -280,7 +280,7 @@ export const Checkout: React.FC = () => {
                       <span className="text-maison-cream font-light text-sm block truncate">{item.name}</span>
                       <span className="text-white/40 text-xs">Količina: {item.quantity}</span>
                     </div>
-                    <span className="text-maison-cream font-serif flex-shrink-0">{item.price * item.quantity} BAM</span>
+                    <span className="text-maison-cream font-serif flex-shrink-0">{item.price * item.quantity} KM</span>
                   </div>
                 ))}
               </div>
@@ -288,7 +288,7 @@ export const Checkout: React.FC = () => {
               <div className="border-t border-white/10 pt-6 mb-8 space-y-4">
                 <div className="flex justify-between items-center text-maison-cream/50 text-sm font-light">
                   <span>Međuzbir</span>
-                  <span>{cartTotal} BAM</span>
+                  <span>{cartTotal} KM</span>
                 </div>
                 <div className="flex justify-between items-center text-maison-cream/50 text-sm font-light">
                   <span>Dostava</span>
@@ -296,7 +296,7 @@ export const Checkout: React.FC = () => {
                 </div>
                 <div className="flex justify-between items-center pt-4 border-t border-white/5">
                   <span className="text-maison-cream font-light text-sm">Ukupno</span>
-                  <span className="text-maison-gold font-serif italic text-2xl">{cartTotal} BAM</span>
+                  <span className="text-maison-gold font-serif italic text-2xl">{cartTotal} KM</span>
                 </div>
               </div>
 

@@ -44,7 +44,7 @@ export const ProductList: React.FC = () => {
           },
           {
             label: 'Prihod od proizvoda',
-            value: isLoading ? '—' : `${salesData.reduce((s, p) => s + p.revenue, 0).toFixed(0)} BAM`,
+            value: isLoading ? '—' : `${salesData.reduce((s, p) => s + p.revenue, 0).toFixed(0)} KM`,
             icon: <TrendingUp size={15} />,
           },
         ].map(({ label, value, icon }) => (
@@ -111,7 +111,7 @@ export const ProductList: React.FC = () => {
                 <div className="grid grid-cols-3 gap-3 py-3 border-t border-b border-white/5">
                   <div className="text-center">
                     <p className="text-[9px] uppercase tracking-section text-maison-stone mb-1">Cijena</p>
-                    <p className="font-serif text-maison-gold italic">{product.price} BAM</p>
+                    <p className="font-serif text-maison-gold italic">{product.price.toFixed(2).replace('.', ',')} KM</p>
                   </div>
                   <div className="text-center border-x border-white/5">
                     <p className="text-[9px] uppercase tracking-section text-maison-stone mb-1">Prodano jedinica</p>

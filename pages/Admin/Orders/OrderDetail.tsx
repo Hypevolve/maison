@@ -151,10 +151,10 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose, onStat
                     <div key={item.id} className="flex items-center justify-between py-4 border-b border-white/5 last:border-0 hover:bg-white/[0.02] -mx-2 px-2 rounded-lg transition-colors">
                       <div className="flex-1 min-w-0 pr-4">
                         <p className="text-xs text-maison-cream font-light leading-tight">{item.product_name}</p>
-                        <p className="text-[10px] text-maison-stone mt-1.5 opacity-60">Količina: {item.quantity} × {item.price} BAM</p>
+                        <p className="text-[10px] text-maison-stone mt-1.5 opacity-60">Količina: {item.quantity} × {item.price.toFixed(2).replace('.', ',')} KM</p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="font-serif text-maison-gold italic text-sm">{(item.price * item.quantity).toFixed(2)} BAM</p>
+                        <p className="font-serif text-maison-gold italic text-sm">{(item.price * item.quantity).toFixed(2).replace('.', ',')} KM</p>
                       </div>
                     </div>
                   ))}
@@ -163,7 +163,7 @@ export const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose, onStat
                 {/* Total */}
                 <div className="flex items-center justify-between pt-8 mt-4 border-t border-maison-gold/20">
                   <span className="text-[10px] uppercase tracking-ultra text-maison-stone">Konačan iznos</span>
-                  <span className="font-serif text-3xl text-maison-gold italic font-light">{order.total_amount} {order.currency}</span>
+                  <span className="font-serif text-3xl text-maison-gold italic font-light">{order.total_amount} KM</span>
                 </div>
               </div>
 

@@ -11,6 +11,7 @@ export interface Product {
   benefits?: string[];
   inci?: string;
   isLimited?: boolean;
+  available?: boolean;
 }
 
 export interface NavigationItem {

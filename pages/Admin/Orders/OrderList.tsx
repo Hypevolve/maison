@@ -14,7 +14,7 @@ const STATUSES: (OrderStatus | 'ALL')[] = ['ALL', 'PENDING', 'COMPLETED', 'CANCE
 
 const exportCSV = (orders: Order[]) => {
   const rows = [
-    ['Broj narudžbe', 'Datum', 'Kupac', 'Email', 'Grad', 'Artikli', 'Ukupno (BAM)', 'Status'],
+    ['Broj narudžbe', 'Datum', 'Kupac', 'Email', 'Grad', 'Artikli', 'Ukupno (KM)', 'Status'],
     ...orders.map(o => [
       o.order_number,
       new Date(o.created_at).toLocaleDateString('en-GB'),
@@ -209,7 +209,7 @@ export const OrderList: React.FC = () => {
                       </span>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="font-serif text-maison-gold italic">{order.total_amount} {order.currency}</span>
+                      <span className="font-serif text-maison-gold italic">{order.total_amount} KM</span>
                     </td>
                     <td className="px-5 py-4">
                       <OrderStatusBadge status={order.status} size="sm" />

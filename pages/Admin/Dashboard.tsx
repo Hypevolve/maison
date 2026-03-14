@@ -25,7 +25,7 @@ const CustomBarTooltip = ({ active, payload, label }: any) => {
   return (
     <div className="bg-maison-charcoal/80 backdrop-blur-md border border-white/10 rounded-lg p-3 text-xs shadow-2xl relative">
       <p className="text-maison-stone mb-1 font-medium tracking-wide">{label}</p>
-      <p className="text-maison-gold font-serif italic text-sm">{payload[0].value.toFixed(2)} BAM</p>
+      <p className="text-maison-gold font-serif italic text-sm">{payload[0].value.toFixed(2)} KM</p>
     </div>
   );
 };
@@ -75,7 +75,7 @@ export const Dashboard: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
           label="Ukupni prihod"
-          value={`${stats.totalRevenue.toFixed(2)} BAM`}
+          value={`${stats.totalRevenue.toFixed(2)} KM`}
           icon={<DollarSign size={18} />}
           sparklineData={sparkRevenue}
           isLoading={statsLoading}
@@ -91,7 +91,7 @@ export const Dashboard: React.FC = () => {
         />
         <StatCard
           label="Prosječna narudžba"
-          value={`${stats.avgOrderValue.toFixed(2)} BAM`}
+          value={`${stats.avgOrderValue.toFixed(2)} KM`}
           icon={<TrendingUp size={18} />}
           isLoading={statsLoading}
           accent="gold"
@@ -247,7 +247,7 @@ export const Dashboard: React.FC = () => {
                   </div>
                   <div className="text-right shrink-0">
                     <span className="font-serif text-maison-gold italic text-base">{p.revenue.toFixed(0)}</span>
-                    <span className="text-[9px] text-maison-stone ml-1">BAM</span>
+                    <span className="text-[9px] text-maison-stone ml-1">KM</span>
                   </div>
                 </div>
               ))}
@@ -300,7 +300,7 @@ export const Dashboard: React.FC = () => {
                     </p>
                   </div>
                   <OrderStatusBadge status={order.status} size="sm" />
-                  <span className="font-serif text-maison-gold italic text-sm shrink-0">{order.total_amount} BAM</span>
+                  <span className="font-serif text-maison-gold italic text-sm shrink-0">{order.total_amount} KM</span>
                 </Link>
               ))}
             </div>

@@ -123,7 +123,7 @@ export const CartDrawer: React.FC = () => {
                           </button>
                         </div>
                         <span className="font-serif text-lg text-maison-gold italic">
-                          {item.price * item.quantity} BAM
+                          {item.price * item.quantity} KM
                         </span>
                       </div>
                     </div>
@@ -137,7 +137,7 @@ export const CartDrawer: React.FC = () => {
               <div className="p-6 border-t border-white/5 bg-maison-dark">
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-maison-cream/70 text-sm tracking-wide">Ukupno:</span>
-                  <span className="font-serif text-3xl text-maison-gold italic">{cartTotal} BAM</span>
+                  <span className="font-serif text-3xl text-maison-gold italic">{cartTotal} KM</span>
                 </div>
                 <button
                   onClick={handleCheckout}
