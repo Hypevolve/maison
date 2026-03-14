@@ -29,6 +29,9 @@ import { Contact } from './pages/Contact';
 import { Checkout } from './pages/Checkout';
 import { CheckoutSuccess } from './pages/CheckoutSuccess';
 import { CheckoutCancel } from './pages/CheckoutCancel';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { TermsOfService } from './pages/TermsOfService';
+import { CookiePolicy } from './pages/CookiePolicy';
 
 // Lazy load debug dashboard to not bloat main bundle
 const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
@@ -65,6 +68,9 @@ const App: React.FC = () => {
             <Route path="checkout" element={<Checkout />} />
             <Route path="checkout/success" element={<CheckoutSuccess />} />
             <Route path="checkout/cancel" element={<CheckoutCancel />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="terms-of-service" element={<TermsOfService />} />
+            <Route path="cookie-policy" element={<CookiePolicy />} />
           </Route>
 
           {/* Admin Routes */}

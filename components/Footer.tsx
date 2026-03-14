@@ -95,9 +95,9 @@ export const Footer: React.FC = () => {
             <div className="flex flex-col md:flex-row justify-between items-center mt-12 text-[10px] uppercase tracking-ultra text-maison-cream/50 gap-6 text-center md:text-left">
                <span>© 2026 Maison de MS. Banja Luka. Sva Prava Zadržana.</span>
                <div className="flex gap-8">
-                  <a href="#" className="hover:text-maison-gold transition-colors py-2">Politika Privatnosti</a>
-                  <a href="#" className="hover:text-maison-gold transition-colors py-2">Uslovi Prodaje</a>
-                  <a href="#" className="hover:text-maison-gold transition-colors py-2">Pristupačnost</a>
+                  <Link to="/privacy-policy" className="hover:text-maison-gold transition-colors py-2">Politika Privatnosti</Link>
+                  <Link to="/terms-of-service" className="hover:text-maison-gold transition-colors py-2">Uslovi Prodaje</Link>
+                  <Link to="/cookie-policy" className="hover:text-maison-gold transition-colors py-2">Kolačići</Link>
                </div>
             </div>
 

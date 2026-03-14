@@ -6,6 +6,7 @@ import { LenisProvider } from './LenisProvider';
 import { ScrollToTop } from './ScrollToTop';
 import { Chatbot } from './Chatbot';
 import { CartDrawer } from './CartDrawer';
+import { CookieConsent } from './CookieConsent';
 
 // Atmospheric Background Component - "Liquid Gold" Theme
 const AtmosphericBackground = () => (
@@ -63,6 +64,7 @@ export const PublicLayout = () => {
             <ScrollToTop />
             <Chatbot />
             <CartDrawer />
+            <CookieConsent />
             <div className="relative min-h-screen text-maison-cream">
                 <AtmosphericBackground />
 
