@@ -341,13 +341,13 @@ export const Contact: React.FC = () => {
 
                             {/* Additional Contact Details */}
                             <div className="space-y-6 border-t border-white/5 pt-8 mb-12">
-                                <a href="tel:+38765000000" className="group flex items-center gap-4">
+                                <a href="tel:+38761804507" className="group flex items-center gap-4">
                                     <div className="w-10 h-10 rounded-full bg-maison-gold/5 border border-maison-gold/15 flex items-center justify-center text-maison-gold shrink-0 group-hover:border-maison-gold/40 transition-colors duration-500">
                                         <Phone size={15} strokeWidth={1.5} />
                                     </div>
                                     <div>
                                         <span className="text-[9px] uppercase tracking-[0.3em] text-maison-stone block mb-1">Telefon</span>
-                                        <span className="text-maison-cream text-sm group-hover:text-maison-gold transition-colors duration-300">+387 65 000 000</span>
+                                        <span className="text-maison-cream text-sm group-hover:text-maison-gold transition-colors duration-300">+387 61 804 507</span>
                                     </div>
                                 </a>
                                 <a href="mailto:contact@maisondems.com" className="group flex items-center gap-4">
