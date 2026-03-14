@@ -363,6 +363,10 @@ function htmlPage() {
         line-height: 1.45;
       }
 
+      .hint.warn {
+        color: #f0cc98;
+      }
+
       .button-row {
         display: flex;
         gap: 10px;
@@ -432,16 +436,33 @@ function htmlPage() {
 
       .slides-nav {
         display: grid;
-        gap: 8px;
+        gap: 10px;
         margin-top: 18px;
+        max-height: min(54vh, 560px);
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+
+      .slides-nav::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .slides-nav::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.03);
+      }
+
+      .slides-nav::-webkit-scrollbar-thumb {
+        background: rgba(230,198,139,0.25);
+        border-radius: 999px;
       }
 
       .slide-tab {
-        padding: 10px 12px;
+        padding: 11px 13px;
         border: 1px solid var(--stroke);
         border-radius: 14px;
         background: rgba(255,255,255,0.02);
         cursor: pointer;
+        text-align: left;
       }
 
       .slide-tab.active {
@@ -454,14 +475,43 @@ function htmlPage() {
         font-size: 10px;
         text-transform: uppercase;
         letter-spacing: 0.16em;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      .slide-tab-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .slide-tab-warn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        border: 1px solid rgba(230,198,139,0.32);
+        color: rgba(255,240,212,0.94);
+        font-size: 10px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        background: rgba(230,198,139,0.12);
       }
 
       .slide-tab-title {
         font-family: "Cormorant Garamond", serif;
-        font-size: 24px;
-        line-height: 0.95;
+        font-size: 17px;
+        line-height: 1.08;
+        letter-spacing: 0.01em;
         color: var(--text);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-wrap: pretty;
       }
 
       .workspace {
@@ -751,6 +801,7 @@ function htmlPage() {
                       <input id="focusY" type="range" min="0" max="100" step="1" value="50" />
                     </div>
                     <div class="hint" id="focusHint">50% / 50%</div>
+                    <div class="hint" id="slideQuality">Quality checks: clean.</div>
                   </div>
                 </div>
               </div>
@@ -830,6 +881,7 @@ function htmlPage() {
         focusX: document.getElementById('focusX'),
         focusY: document.getElementById('focusY'),
         focusHint: document.getElementById('focusHint'),
+        slideQuality: document.getElementById('slideQuality'),
         generatedGrid: document.getElementById('generatedGrid'),
         previewModal: document.getElementById('previewModal'),
         previewModalImg: document.getElementById('previewModalImg'),
@@ -860,6 +912,43 @@ function htmlPage() {
         els.status.textContent = message;
       }
 
+      function compactTitleForNav(title) {
+        const clean = String(title || '').replace(/\\s+/g, ' ').trim();
+        if (!clean) return 'Untitled slide';
+        const words = clean.split(' ');
+        if (words.length <= 8) return clean;
+        return words.slice(0, 8).join(' ') + '…';
+      }
+
+      function normalizeSpaces(value) {
+        return String(value || '').replace(/\\s+/g, ' ').trim();
+      }
+
+      function applyCopyGuardrails(title, body) {
+        const MAX_TITLE_WORDS = 10;
+        let nextTitle = normalizeSpaces(title);
+        let nextBody = normalizeSpaces(body);
+        const words = nextTitle.split(' ').filter(Boolean);
+        if (words.length > MAX_TITLE_WORDS) {
+          const head = words.slice(0, MAX_TITLE_WORDS).join(' ');
+          const overflow = words.slice(MAX_TITLE_WORDS).join(' ');
+          nextTitle = head;
+          nextBody = normalizeSpaces(overflow + ' ' + nextBody);
+        }
+        return { title: nextTitle, body: nextBody };
+      }
+
+      function evaluateSlideQuality(slide) {
+        const warnings = [];
+        const title = normalizeSpaces(slide.title);
+        const body = normalizeSpaces(slide.body);
+        const titleWords = title.split(' ').filter(Boolean).length;
+        if (titleWords > 10) warnings.push('Title too long');
+        if (title.length > 72) warnings.push('Title characters high');
+        if (body.length > 220) warnings.push('Body too long');
+        return warnings;
+      }
+
       function imageAt(index) {
         if (!state.images.length) return null;
         return state.images[((index % state.images.length) + state.images.length) % state.images.length];
@@ -882,6 +971,9 @@ function htmlPage() {
             title = block.slice(0, idx).trim();
             body = block.slice(idx).trim();
           }
+          const guarded = applyCopyGuardrails(title, body);
+          title = guarded.title;
+          body = guarded.body;
           const words = title.split(/\\s+/).filter(Boolean);
           const lastWord = (words[words.length - 1] || '').replace(/[.,!?;:()"']/g, '');
           state.slides[i] = {
@@ -900,9 +992,13 @@ function htmlPage() {
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'slide-tab' + (state.selectedSlide === index ? ' active' : '');
+          const warningCount = evaluateSlideQuality(slide).length;
+          const warningBadge = warningCount > 0
+            ? '<span class="slide-tab-warn" title="Slide quality warnings">' + warningCount + '</span>'
+            : '';
           button.innerHTML =
-            '<div class="slide-tab-index">Slide ' + String(index + 1).padStart(2, '0') + '</div>' +
-            '<div class="slide-tab-title">' + escapeHtml(slide.title || 'Untitled slide') + '</div>';
+            '<div class="slide-tab-top"><div class="slide-tab-index">Slide ' + String(index + 1).padStart(2, '0') + '</div>' + warningBadge + '</div>' +
+            '<div class="slide-tab-title">' + escapeHtml(compactTitleForNav(slide.title)) + '</div>';
           button.addEventListener('click', () => {
             state.selectedSlide = index;
             renderAll();
@@ -940,6 +1036,14 @@ function htmlPage() {
         els.focusX.value = String(slide.focusX);
         els.focusY.value = String(slide.focusY);
         els.focusHint.textContent = slide.focusX + '% / ' + slide.focusY + '%';
+        const warnings = evaluateSlideQuality(slide);
+        if (warnings.length === 0) {
+          els.slideQuality.className = 'hint';
+          els.slideQuality.textContent = 'Quality checks: clean.';
+        } else {
+          els.slideQuality.className = 'hint warn';
+          els.slideQuality.textContent = 'Quality checks: ' + warnings.join(' • ');
+        }
       }
 
       let previewRequestId = 0;

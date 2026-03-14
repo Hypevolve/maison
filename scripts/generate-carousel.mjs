@@ -7,6 +7,9 @@ import { chromium } from '@playwright/test';
 const WIDTH = 1080;
 const HEIGHT = 1350;
 const REQUIRED_SLIDES = 10;
+const TITLE_WORD_SOFT_LIMIT = 10;
+const TITLE_CHAR_SOFT_LIMIT = 72;
+const BODY_CHAR_SOFT_LIMIT = 220;
 
 const STOPWORDS = new Set([
   'i', 'u', 'na', 'od', 'do', 'za', 'je', 'su', 'se', 'uz', 'sa', 'ali', 'to',
@@ -210,26 +213,56 @@ function splitText(text = '') {
   };
 }
 
+function rebalanceCopy(title, body) {
+  const warnings = [];
+  let nextTitle = normalizeWhitespace(title);
+  let nextBody = normalizeWhitespace(body);
+
+  const titleWords = nextTitle.split(' ').filter(Boolean);
+  if (titleWords.length > TITLE_WORD_SOFT_LIMIT) {
+    const head = titleWords.slice(0, TITLE_WORD_SOFT_LIMIT).join(' ');
+    const overflow = titleWords.slice(TITLE_WORD_SOFT_LIMIT).join(' ');
+    nextTitle = head;
+    nextBody = normalizeWhitespace(`${overflow} ${nextBody}`);
+    warnings.push(`Title had ${titleWords.length} words; rebalanced to ${TITLE_WORD_SOFT_LIMIT} words.`);
+  }
+
+  if (nextTitle.length > TITLE_CHAR_SOFT_LIMIT) {
+    warnings.push(`Title is long (${nextTitle.length} chars).`);
+  }
+  if (nextBody.length > BODY_CHAR_SOFT_LIMIT) {
+    warnings.push(`Body is long (${nextBody.length} chars).`);
+  }
+
+  return { title: nextTitle, body: nextBody, warnings };
+}
+
 function computeSizes(title, body, layout) {
   const tLen = title.length;
+  const tWords = title.split(' ').filter(Boolean).length;
   const bLen = body.length;
 
-  let titleSize = layout === 1 ? 108 : 94;
-  if (layout === 4) titleSize = 82;
-  if (layout === 5) titleSize = 98;
+  let titleSize = 92;
+  if (layout === 2 || layout === 3) titleSize = 72;
+  if (layout === 4) titleSize = 64;
+  if (layout === 5) titleSize = 84;
 
-  if (tLen > 55) titleSize -= 8;
-  if (tLen > 80) titleSize -= 10;
-  if (tLen > 110) titleSize -= 8;
-  titleSize = Math.max(62, titleSize);
+  if (tWords > 7) titleSize -= 4;
+  if (tWords > 9) titleSize -= 5;
+  if (tWords > 11) titleSize -= 6;
+  if (tLen > 55) titleSize -= 4;
+  if (tLen > 80) titleSize -= 6;
+  if (tLen > 110) titleSize -= 6;
+  titleSize = Math.max(layout === 4 ? 52 : 58, titleSize);
 
-  let bodySize = 29;
-  if (layout === 2 || layout === 3) bodySize = 25;
-  if (layout === 4) bodySize = 24;
-  if (layout === 5) bodySize = 28;
-  if (bLen > 130) bodySize -= 2;
-  if (bLen > 220) bodySize -= 2;
-  bodySize = Math.max(20, bodySize);
+  let bodySize = 24;
+  if (layout === 2 || layout === 3) bodySize = 21;
+  if (layout === 4) bodySize = 20;
+  if (layout === 5) bodySize = 22;
+  if (bLen > 120) bodySize -= 2;
+  if (bLen > 180) bodySize -= 2;
+  if (bLen > 240) bodySize -= 1;
+  bodySize = Math.max(22, bodySize);
 
   return { titleSize, bodySize };
 }
@@ -237,8 +270,11 @@ function computeSizes(title, body, layout) {
 function buildSlide(rawSlide, index, defaults) {
   const source = typeof rawSlide === 'string' ? { text: rawSlide } : (rawSlide ?? {});
   const parsed = splitText(source.text ?? '');
-  const title = normalizeWhitespace(source.title ?? parsed.title ?? source.text ?? '');
-  const body = normalizeWhitespace(source.body ?? parsed.body ?? '');
+  const initialTitle = normalizeWhitespace(source.title ?? parsed.title ?? source.text ?? '');
+  const initialBody = normalizeWhitespace(source.body ?? parsed.body ?? '');
+  const rebalanced = rebalanceCopy(initialTitle, initialBody);
+  const title = rebalanced.title;
+  const body = rebalanced.body;
   const highlight = normalizeWhitespace(source.highlight ?? pickHighlightPhrase(title));
   const layout = Number.isFinite(source.layout) ? Math.max(1, Math.min(5, Number(source.layout))) : ((index % 5) + 1);
 
@@ -261,6 +297,7 @@ function buildSlide(rawSlide, index, defaults) {
     layout,
     titleSize,
     bodySize,
+    warnings: rebalanced.warnings,
   };
 }
 
@@ -399,6 +436,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         pointer-events: none;
       }
 
+
       .content {
         position: relative;
         z-index: 2;
@@ -463,7 +501,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         font-family: "Cormorant Garamond", serif;
         color: var(--maison-cream);
         letter-spacing: -0.02em;
-        line-height: 0.94;
+        line-height: 1.04;
         font-weight: 400;
         text-wrap: balance;
         font-size: ${slide.titleSize}px;
@@ -515,12 +553,37 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         overflow: hidden;
       }
 
+      .media::before,
+      .media::after {
+        content: "";
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .media::before {
+        top: 0;
+        left: 0;
+        border-top: 1px solid rgba(230,198,139,0.42);
+        border-left: 1px solid rgba(230,198,139,0.42);
+      }
+
+      .media::after {
+        right: 0;
+        bottom: 0;
+        border-right: 1px solid rgba(230,198,139,0.42);
+        border-bottom: 1px solid rgba(230,198,139,0.42);
+      }
+
       .media-image {
         position: absolute;
         inset: 0;
         background-size: cover;
         background-position: ${imagePosition};
         filter: saturate(0.9);
+        z-index: 1;
       }
 
       .media-overlay {
@@ -529,6 +592,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         background:
           linear-gradient(180deg, rgba(15,10,8,0.18) 0%, rgba(15,10,8,0.68) 100%),
           radial-gradient(circle at 80% 16%, rgba(230,198,139,0.15), transparent 52%);
+        z-index: 2;
       }
 
       .footer {
@@ -594,10 +658,10 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         max-width: 500px;
       }
       .v2 .title {
-        font-size: ${Math.max(60, slide.titleSize - 10)}px;
+        font-size: ${Math.max(62, slide.titleSize - 10)}px;
       }
       .v2 .subtitle {
-        font-size: ${Math.max(20, slide.bodySize - 2)}px;
+        font-size: ${Math.max(22, slide.bodySize - 1)}px;
         max-width: 480px;
       }
       .v2 .media {
@@ -620,10 +684,10 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         border-radius: 4px;
       }
       .v3 .title {
-        font-size: ${Math.max(60, slide.titleSize - 10)}px;
+        font-size: ${Math.max(62, slide.titleSize - 10)}px;
       }
       .v3 .subtitle {
-        font-size: ${Math.max(20, slide.bodySize - 2)}px;
+        font-size: ${Math.max(22, slide.bodySize - 1)}px;
         max-width: 480px;
       }
 
@@ -643,12 +707,12 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
       }
       .v4 .title {
         grid-column: 1 / 7;
-        font-size: ${Math.max(48, slide.titleSize - 18)}px;
-        line-height: 1.1;
+        font-size: ${Math.max(56, slide.titleSize - 12)}px;
+        line-height: 1.12;
       }
       .v4 .subtitle {
         grid-column: 7 / 13;
-        font-size: ${Math.max(20, slide.bodySize - 2)}px;
+        font-size: ${Math.max(22, slide.bodySize)}px;
         margin-top: 6px;
         max-width: none;
       }
@@ -675,7 +739,7 @@ function buildSlideHtml(slide, slideIndex, totalSlides, options = {}) {
         text-align: center;
       }
       .v5 .title {
-        font-size: ${Math.max(68, slide.titleSize - 4)}px;
+        font-size: ${Math.max(72, slide.titleSize - 2)}px;
       }
       .v5 .subtitle {
         margin-inline: auto;
