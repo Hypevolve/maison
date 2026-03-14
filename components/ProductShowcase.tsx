@@ -154,22 +154,34 @@ export const ProductShowcase: React.FC = () => {
                                      <span className="font-serif text-3xl text-maison-gold italic">
                                         {product.available !== false ? `${product.price.toFixed(2).replace('.', ',')} KM` : 'Uskoro'}
                                      </span>
-                                     <button 
-                                       onClick={(e) => product.available !== false && handleAddToCart(e, product)}
-                                       disabled={product.available === false}
-                                       aria-label={product.available !== false ? `Dodaj u košaricu ${product.name}` : 'Proizvod uskoro dostupan'} 
-                                       className={cn(
-                                         "group/btn relative overflow-hidden px-8 py-4 border transition-colors duration-500 block",
-                                         product.available === false 
-                                           ? "border-white/5 cursor-not-allowed opacity-50" 
-                                           : "border-maison-gold/20 hover:border-maison-gold/50 cursor-pointer"
-                                       )}
-                                     >
-                                        <span className="absolute inset-0 bg-maison-gold/10 transform scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
-                                        <span className="relative z-10 flex items-center gap-4 text-[10px] uppercase tracking-ultra text-maison-gold group-hover/btn:text-white">
-                                           {product.available !== false ? 'Dodaj u košaricu' : 'Uskoro'} <ArrowUpRight size={14} />
-                                        </span>
-                                     </button>
+                                     {product.id === 'p3' ? (
+                                        <a 
+                                           href={`mailto:shop@maisondems.com?subject=Upit za ${product.name}`}
+                                           className="group/btn relative overflow-hidden px-8 py-4 border border-maison-gold/20 hover:border-maison-gold/50 cursor-pointer block"
+                                        >
+                                           <span className="absolute inset-0 bg-maison-gold/10 transform scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+                                           <span className="relative z-10 flex items-center gap-4 text-[10px] uppercase tracking-ultra text-maison-gold group-hover/btn:text-white">
+                                              Upit za kupovinu <ArrowUpRight size={14} />
+                                           </span>
+                                        </a>
+                                     ) : (
+                                        <button 
+                                          onClick={(e) => product.available !== false && handleAddToCart(e, product)}
+                                          disabled={product.available === false}
+                                          aria-label={product.available !== false ? `Dodaj u košaricu ${product.name}` : 'Proizvod uskoro dostupan'} 
+                                          className={cn(
+                                            "group/btn relative overflow-hidden px-8 py-4 border transition-colors duration-500 block",
+                                            product.available === false 
+                                              ? "border-white/5 cursor-not-allowed opacity-50" 
+                                              : "border-maison-gold/20 hover:border-maison-gold/50 cursor-pointer"
+                                          )}
+                                        >
+                                           <span className="absolute inset-0 bg-maison-gold/10 transform scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+                                           <span className="relative z-10 flex items-center gap-4 text-[10px] uppercase tracking-ultra text-maison-gold group-hover/btn:text-white">
+                                              {product.available !== false ? 'Dodaj u košaricu' : 'Uskoro'} <ArrowUpRight size={14} />
+                                           </span>
+                                        </button>
+                                     )}
                                  </div>
                               </div>
                            </div>
@@ -335,18 +347,27 @@ export const ProductShowcase: React.FC = () => {
 
                      {/* Fixed Footer CTA */}
                      <div className="w-full p-6 bg-maison-dark border-t border-white/10 flex-shrink-0">
-                        <button 
-                           onClick={(e) => selectedProduct.available !== false && handleAddToCart(e, selectedProduct)}
-                           disabled={selectedProduct.available === false}
-                           className={cn(
-                             "w-full py-4 font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3",
-                             selectedProduct.available === false
-                               ? "bg-white/5 text-white/20 cursor-not-allowed"
-                               : "bg-maison-gold hover:bg-white text-maison-dark cursor-pointer"
-                           )}
-                        >
-                           {selectedProduct.available !== false ? 'Dodaj u košaricu' : 'Uskoro'} <ArrowUpRight size={16} />
-                        </button>
+                        {selectedProduct.id === 'p3' ? (
+                           <a 
+                              href={`mailto:shop@maisondems.com?subject=Upit za ${selectedProduct.name}`}
+                              className="w-full py-4 font-medium tracking-widest uppercase text-xs bg-maison-gold hover:bg-white text-maison-dark transition-colors duration-300 flex items-center justify-center gap-3 cursor-pointer"
+                           >
+                              Upit za kupovinu <ArrowUpRight size={16} />
+                           </a>
+                        ) : (
+                           <button 
+                              onClick={(e) => selectedProduct.available !== false && handleAddToCart(e, selectedProduct)}
+                              disabled={selectedProduct.available === false}
+                              className={cn(
+                                "w-full py-4 font-medium tracking-widest uppercase text-xs transition-colors duration-300 flex items-center justify-center gap-3",
+                                selectedProduct.available === false
+                                  ? "bg-white/5 text-white/20 cursor-not-allowed"
+                                  : "bg-maison-gold hover:bg-white text-maison-dark cursor-pointer"
+                              )}
+                           >
+                              {selectedProduct.available !== false ? 'Dodaj u košaricu' : 'Uskoro'} <ArrowUpRight size={16} />
+                           </button>
+                        )}
                      </div>
 
                   </div>

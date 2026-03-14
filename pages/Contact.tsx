@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Clock, Send, Phone, ArrowUpRight, ArrowRight, Sparkles, ShieldCheck, Users } from 'lucide-react';
+import { supabase } from '../supabaseClient';
+import { toast } from 'sonner';
 
 /* ─────────────────── Data ─────────────────── */
 
@@ -40,7 +42,7 @@ const FAQ_ITEMS = [
     },
     {
         q: 'Kako mogu postati distributer?',
-        a: 'Za veleprodajne uslove i partnerstva, izaberite temu "Veleprodaja" u formularu ili nas kontaktirajte na info@maisonms.com.',
+        a: 'Za veleprodajne uslove i partnerstva, izaberite temu "Veleprodaja" u formularu ili nas kontaktirajte na shop@maisondems.com.',
     },
 ];
 
@@ -64,11 +66,32 @@ export const Contact: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsSubmitting(true);
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-        setForm(initialFormState);
-        setTimeout(() => setIsSubmitted(false), 5000);
+        
+        try {
+            const { error } = await supabase
+                .from('contact_messages')
+                .insert([
+                    {
+                        name: form.name,
+                        email: form.email,
+                        phone: form.phone || null,
+                        subject: form.subject,
+                        message: form.message,
+                    }
+                ]);
+
+            if (error) throw error;
+
+            setIsSubmitted(true);
+            setForm(initialFormState);
+            toast.success('Poruka je uspješno poslana');
+            setTimeout(() => setIsSubmitted(false), 5000);
+        } catch (error: any) {
+            console.error('Error submitting form:', error);
+            toast.error('Došlo je do greške prilikom slanja poruke. Molimo pokušajte ponovo.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -198,10 +221,10 @@ export const Contact: React.FC = () => {
                                     <span className="text-[9px] uppercase tracking-[0.3em] text-maison-stone">Email</span>
                                 </div>
                                 <a
-                                    href="mailto:info@maisonms.com"
+                                    href="mailto:contact@maisondems.com"
                                     className="font-serif text-2xl md:text-3xl text-maison-cream hover:text-maison-gold transition-colors duration-300 block leading-snug"
                                 >
-                                    info@maisonms.com
+                                    contact@maisondems.com
                                 </a>
                                 <p className="text-maison-cream/40 text-xs font-light mt-4 leading-relaxed">
                                     Za narudžbe, konsultacije i generalne upite.
@@ -254,8 +277,8 @@ export const Contact: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
                             <div>
                                 <span className="text-[9px] uppercase tracking-[0.3em] text-maison-stone block mb-3">Veleprodaja & B2B</span>
-                                <a href="mailto:wholesale@maisonms.com" className="text-maison-cream text-sm hover:text-maison-gold transition-colors duration-300">
-                                    wholesale@maisonms.com
+                                <a href="mailto:shop@maisondems.com" className="text-maison-cream text-sm hover:text-maison-gold transition-colors duration-300">
+                                    shop@maisondems.com
                                 </a>
                                 <p className="text-maison-cream/30 text-xs font-light mt-2 leading-relaxed max-w-sm">
                                     Za hotele, salone ljepote, spa centre i butik trgovine. Zatražite katalog i veleprodajne uslove.
@@ -263,8 +286,8 @@ export const Contact: React.FC = () => {
                             </div>
                             <div>
                                 <span className="text-[9px] uppercase tracking-[0.3em] text-maison-stone block mb-3">Press & Mediji</span>
-                                <a href="mailto:press@maisonms.com" className="text-maison-cream text-sm hover:text-maison-gold transition-colors duration-300">
-                                    press@maisonms.com
+                                <a href="mailto:marketing@maisondems.com" className="text-maison-cream text-sm hover:text-maison-gold transition-colors duration-300">
+                                    marketing@maisondems.com
                                 </a>
                                 <p className="text-maison-cream/30 text-xs font-light mt-2 leading-relaxed max-w-sm">
                                     Za medijske upite, intervjue i press materijale. Press kit dostupan na zahtjev.
@@ -327,13 +350,13 @@ export const Contact: React.FC = () => {
                                         <span className="text-maison-cream text-sm group-hover:text-maison-gold transition-colors duration-300">+387 65 000 000</span>
                                     </div>
                                 </a>
-                                <a href="mailto:info@maisonms.com" className="group flex items-center gap-4">
+                                <a href="mailto:contact@maisondems.com" className="group flex items-center gap-4">
                                     <div className="w-10 h-10 rounded-full bg-maison-gold/5 border border-maison-gold/15 flex items-center justify-center text-maison-gold shrink-0 group-hover:border-maison-gold/40 transition-colors duration-500">
                                         <Mail size={15} strokeWidth={1.5} />
                                     </div>
                                     <div>
                                         <span className="text-[9px] uppercase tracking-[0.3em] text-maison-stone block mb-1">Email</span>
-                                        <span className="text-maison-cream text-sm group-hover:text-maison-gold transition-colors duration-300">info@maisonms.com</span>
+                                        <span className="text-maison-cream text-sm group-hover:text-maison-gold transition-colors duration-300">contact@maisondems.com</span>
                                     </div>
                                 </a>
                             </div>

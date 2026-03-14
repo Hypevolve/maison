@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
                      <li><Link to="/about" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Naše Naslijeđe</Link></li>
                      <li><Link to="/contact" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Kontakt</Link></li>
                      <li><Link to="/journal" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Journal</Link></li>
-                     <li><a href="#" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Za Medije</a></li>
+                     <li><a href="mailto:marketing@maisondems.com" className="hover:text-maison-gold hover:pl-2 transition-all duration-300 block py-1">Za Medije</a></li>
                   </ul>
                </div>
 
