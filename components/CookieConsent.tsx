@@ -83,13 +83,13 @@ export const CookieConsent: React.FC = () => {
                     className="w-full sm:flex-1 bg-maison-gold text-maison-dark py-3 px-6 text-[10px] uppercase tracking-ultra font-bold hover:bg-maison-cream-bright transition-colors"
                   >
                     Prihvati sve
-                  </div>
+                  </button>
                   <button
                     onClick={() => setShowSettings(true)}
                     className="w-full sm:w-auto flex items-center justify-center gap-2 border border-maison-gold/20 text-maison-cream/80 py-3 px-6 text-[10px] uppercase tracking-ultra font-bold hover:bg-white/5 transition-colors"
                   >
                     <Settings size={14} /> Postavke
-                  </div>
+                  </button>
                   <button
                     onClick={() => setIsVisible(false)}
                     className="absolute top-4 right-4 p-2 text-maison-cream/30 hover:text-maison-gold transition-colors"
