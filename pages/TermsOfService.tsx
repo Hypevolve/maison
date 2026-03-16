@@ -82,11 +82,3 @@ export const TermsOfService: React.FC = () => {
     </div>
   );
 };
-        </section>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-};
