@@ -7,6 +7,7 @@ import { useLenis } from './LenisProvider';
 import { useCart } from '../contexts/CartContext';
 import { toast } from 'sonner';
 import { cn } from '../lib/utils';
+import { trackEvent } from '../lib/analytics';
 
 export const ProductShowcase: React.FC = () => {
    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -41,6 +42,7 @@ export const ProductShowcase: React.FC = () => {
    const openProduct = (product: Product) => {
       setActiveAccordion(null);
       setSelectedProduct(product);
+      trackEvent('view_product', { product_id: product.id, product_name: product.name });
    };
 
    const closeProduct = () => {
@@ -50,6 +52,7 @@ export const ProductShowcase: React.FC = () => {
    const handleAddToCart = (e: React.MouseEvent, product: Product) => {
       e.stopPropagation();
       addToCart(product, 1);
+      trackEvent('add_to_cart', { product_id: product.id, product_name: product.name, value: product.price, currency: 'BAM' });
       toast.success('Proizvod je dodan', {
          description: product.name,
          icon: <ShoppingBag size={16} />
@@ -97,6 +100,7 @@ export const ProductShowcase: React.FC = () => {
                                  width="854"
                                  height="480"
                                  loading="lazy"
+                                 decoding="async"
                                  className="w-full h-full object-cover transition-all duration-[2s] ease-in-out group-hover:scale-110 group-hover:grayscale-0 grayscale-[20%]"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-maison-dark via-transparent to-transparent opacity-80"></div>

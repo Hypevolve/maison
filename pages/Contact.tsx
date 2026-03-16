@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, Clock, Send, Phone, ArrowUpRight, ArrowRight, Sparkles, ShieldCheck, Users } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import { toast } from 'sonner';
+import { Seo } from '../components/Seo';
 
 /* ─────────────────── Data ─────────────────── */
 
@@ -96,6 +97,11 @@ export const Contact: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-[#0F0A08] text-maison-cream selection:bg-maison-gold selection:text-maison-dark">
+            <Seo
+                title="Kontakt | Maison de MS"
+                description="Kontaktirajte Maison de MS — upiti, narudžbe i partnerstva."
+                path="/contact"
+            />
 
             {/* ══════════════════════════════════════════════════════════
              HERO — Typography-driven, Journal-style

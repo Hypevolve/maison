@@ -5,10 +5,16 @@ import { ArrowRight } from 'lucide-react';
 import { AboutHero } from '../components/about/AboutHero';
 import { FounderScroll } from '../components/about/FounderScroll';
 import { ManifestoGrid } from '../components/about/ManifestoGrid';
+import { Seo } from '../components/Seo';
 
 export const About: React.FC = () => {
     return (
         <div className="bg-[#0F0A08] text-maison-cream overflow-x-hidden selection:bg-maison-gold selection:text-maison-dark">
+            <Seo
+                title="Naša priča | Maison de MS"
+                description="Upoznajte filozofiju Maison de MS — luksuznu njegu kože koja spaja nauku, ritual i eleganciju."
+                path="/about"
+            />
             <AboutHero />
             <FounderScroll />
             <ManifestoGrid />

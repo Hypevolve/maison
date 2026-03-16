@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Home, ShoppingBag } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
+import { Seo } from '../components/Seo';
 
 export const CheckoutSuccess: React.FC = () => {
   const { clearCart } = useCart();
@@ -16,6 +17,11 @@ export const CheckoutSuccess: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-maison-dark text-maison-cream flex flex-col items-center justify-center px-6 selection:bg-maison-gold selection:text-maison-dark">
+      <Seo
+        title="Narudžba uspješna | Maison de MS"
+        description="Hvala na narudžbi — Maison de MS."
+        path="/checkout/success"
+      />
 
       {/* Atmospheric glow */}
       <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-maison-gold/5 rounded-full blur-[160px] pointer-events-none" />

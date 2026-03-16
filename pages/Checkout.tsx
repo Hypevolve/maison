@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { toast } from 'sonner';
 import { ArrowLeft, CreditCard, Lock } from 'lucide-react';
+import { Seo } from '../components/Seo';
+import { trackEvent } from '../lib/analytics';
 
 export const Checkout: React.FC = () => {
   const { items, cartTotal } = useCart();
@@ -26,8 +28,10 @@ export const Checkout: React.FC = () => {
   useEffect(() => {
     if (items.length === 0) {
       navigate('/');
+    } else {
+      trackEvent('begin_checkout', { items: items.length, value: Number(cartTotal.toFixed(2)), currency: 'BAM' });
     }
-  }, [items, navigate]);
+  }, [items, navigate, cartTotal]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -36,6 +40,7 @@ export const Checkout: React.FC = () => {
 
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault();
+    trackEvent('checkout_submit', { value: Number(cartTotal.toFixed(2)), currency: 'BAM' });
     setIsProcessing(true);
 
     try {
@@ -118,6 +123,11 @@ export const Checkout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-maison-dark pt-32 pb-24 text-maison-cream selection:bg-maison-gold selection:text-maison-dark">
+      <Seo
+        title="Checkout | Maison de MS"
+        description="Sigurno zaključenje narudžbe — Maison de MS."
+        path="/checkout"
+      />
 
       {/* Atmospheric glow */}
       <div className="fixed top-0 right-0 w-[50vw] h-[50vw] bg-maison-gold/3 rounded-full blur-[160px] pointer-events-none" />

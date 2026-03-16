@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { LegalBackground } from '../components/LegalBackground';
+import { Seo } from '../components/Seo';
 
 export const TermsOfService: React.FC = () => {
   useEffect(() => {
@@ -74,6 +75,14 @@ export const TermsOfService: React.FC = () => {
                   Zadnja izmjena: 14. Mart 2026.
                 </p>
               </section>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+        </section>
             </div>
           </div>
         </motion.div>

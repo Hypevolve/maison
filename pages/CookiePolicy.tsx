@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { LegalBackground } from '../components/LegalBackground';
+import { Seo } from '../components/Seo';
 
 export const CookiePolicy: React.FC = () => {
   useEffect(() => {
@@ -67,6 +68,15 @@ export const CookiePolicy: React.FC = () => {
                 <p className="text-xs uppercase tracking-widest text-maison-gold/50">
                   Zadnja izmjena: 14. Mart 2026.
                 </p>
+              </section>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+};
+
               </section>
             </div>
           </div>

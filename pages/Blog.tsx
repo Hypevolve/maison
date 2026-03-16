@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { bs } from 'date-fns/locale';
 import { ArrowRight } from 'lucide-react';
+import { Seo } from '../components/Seo';
 
 interface Post {
     id: string;
@@ -98,6 +99,12 @@ export const Blog = () => {
 
     return (
         <div className="min-h-screen bg-maison-dark text-maison-cream">
+            <Seo
+                title="Journal | Maison de MS"
+                description="Maison de MS Journal — priče o ritualu, njezi i luksuznoj ljepoti."
+                path="/journal"
+                type="article"
+            />
 
             {/* ===== HERO SECTION ===== */}
             <section className="relative pt-40 md:pt-48 pb-20 md:pb-32 px-6 md:px-12 lg:px-20 max-w-[1600px] mx-auto">

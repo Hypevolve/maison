@@ -9,6 +9,11 @@ export const PrivacyPolicy: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-maison-dark pt-20">
+      <Seo
+        title="Politika privatnosti | Maison de MS"
+        description="Politika privatnosti Maison de MS."
+        path="/privacy-policy"
+      />
       <LegalBackground title="Politika Privatnosti" />
       
       <div className="relative z-10 max-w-4xl mx-auto px-6 py-24 mt-[40vh]">

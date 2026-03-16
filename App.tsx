@@ -38,6 +38,7 @@ const DebugDashboard = React.lazy(() => import('./pages/Admin/DebugDashboard'));
 
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CustomCursor } from './components/CustomCursor';
+import { AnalyticsTracker } from './components/AnalyticsTracker';
 
 const App: React.FC = () => {
   return (
@@ -45,6 +46,7 @@ const App: React.FC = () => {
       <AuthProvider>
         <CartProvider>
           <CustomCursor />
+          <AnalyticsTracker />
           <Toaster 
             position="bottom-right" 
             theme="dark" 
