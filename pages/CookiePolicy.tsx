@@ -76,12 +76,3 @@ export const CookiePolicy: React.FC = () => {
     </div>
   );
 };
-
-              </section>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  );
-};
