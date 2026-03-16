@@ -43,12 +43,24 @@ export default async function handler(req) {
     return fetch(new URL('/index.html', req.url));
   }
  
-  const supabaseUrl = process.env.VITE_SUPABASE_URL;
-  const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY;
+  const supabaseUrl =
+    process.env.VITE_SUPABASE_URL ||
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey =
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
    // Missing env vars, fail gracefully by returning standard app
-    return fetch(new URL('/index.html', req.url));
+    const htmlRes = await fetch(new URL('/index.html', req.url));
+    return new Response(await htmlRes.text(), {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-OG-Debug': 'missing-supabase-env',
+      }
+    });
   }
   
   try {
@@ -118,8 +130,9 @@ export default async function handler(req) {
     return new Response(htmlText, {
         headers: {
             'Content-Type': 'text/html; charset=utf-8',
-            // Cache on the Edge network for 1 hour to reduce DB load
-            'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+            // Keep cache short so social scrapers can quickly refresh previews after updates.
+            'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+            'X-OG-Debug': 'ok',
         }
     });
 
@@ -130,6 +143,7 @@ export default async function handler(req) {
     return new Response(await htmlRes.text(), {
         headers: {
              'Content-Type': 'text/html; charset=utf-8',
+             'X-OG-Debug': 'handler-error',
         }
     });
   }
