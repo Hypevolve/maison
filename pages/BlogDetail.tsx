@@ -73,6 +73,46 @@ export const BlogDetail = () => {
         }
     };
 
+    // Update meta tags for social media sharing
+    useEffect(() => {
+        if (!post) return;
+
+        // Save original title to restore later
+        const originalTitle = document.title;
+        document.title = `${post.title} | Maison de MS Journal`;
+
+        const setMetaTag = (property: string, content: string, isName = false) => {
+            const attr = isName ? 'name' : 'property';
+            let meta = document.querySelector(`meta[${attr}="${property}"]`);
+            if (!meta) {
+                meta = document.createElement('meta');
+                meta.setAttribute(attr, property);
+                document.head.appendChild(meta);
+            }
+            meta.setAttribute('content', content);
+            return meta;
+        };
+
+        const metaTags = [
+            setMetaTag('og:title', post.title),
+            setMetaTag('og:type', 'article'),
+            setMetaTag('og:url', window.location.href),
+            post.image_url ? setMetaTag('og:image', post.image_url) : null,
+            setMetaTag('twitter:card', 'summary_large_image', true),
+            setMetaTag('twitter:title', post.title, true),
+            post.image_url ? setMetaTag('twitter:image', post.image_url, true) : null,
+        ].filter(Boolean) as HTMLMetaElement[];
+
+        return () => {
+            document.title = originalTitle;
+            metaTags.forEach(tag => {
+                if (tag && tag.parentNode) {
+                    tag.parentNode.removeChild(tag);
+                }
+            });
+        };
+    }, [post]);
+
     if (loading) {
         return (
             <div className="min-h-screen bg-maison-dark flex justify-center items-center">
