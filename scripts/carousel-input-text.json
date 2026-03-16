@@ -1,0 +1,112 @@
+{
+  "brand": "Maison de MS",
+  "website": "www.maisondems.com",
+  "imagePool": [
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/02-WhatsApp_Image_2026-03-12_at_16.52.18__1_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/03-WhatsApp_Image_2026-03-12_at_16.52.18.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/04-WhatsApp_Image_2026-03-12_at_17.20.07__1_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/05-WhatsApp_Image_2026-03-12_at_17.20.07__2_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/06-WhatsApp_Image_2026-03-12_at_17.20.07.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/07-WhatsApp_Image_2026-03-12_at_17.20.08__1_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/08-WhatsApp_Image_2026-03-12_at_17.20.08__2_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/09-WhatsApp_Image_2026-03-12_at_17.20.08__3_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/10-WhatsApp_Image_2026-03-12_at_17.20.08__4_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/11-WhatsApp_Image_2026-03-12_at_17.20.08__5_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/12-WhatsApp_Image_2026-03-12_at_17.20.08__6_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/13-WhatsApp_Image_2026-03-12_at_17.20.08__7_.jpg",
+    "public/images/carousel-studio/2026-03-12T20-55-37-716Z/14-WhatsApp_Image_2026-03-12_at_17.20.08.jpg"
+  ],
+  "slides": [
+    {
+      "title": "Kruna Koja Se Ne Nasljeđuje, Već Zaslužuje Swipe to learn",
+      "body": "",
+      "highlight": "learn",
+      "cta": "",
+      "layout": 1,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "title": "Kruna koja se ne nasljeđuje.",
+      "body": "Ona se zaslužuje. - Jeste li spremni da je nosite? Svijet često traži da se umanjite. Ali vaša snaga je u odbijanju kompromisa. Vaša ljepota je u autentičnosti.",
+      "highlight": "nasljeđuje.",
+      "cta": "",
+      "layout": 2,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/03-WhatsApp_Image_2026-03-12_at_16.52.18.jpg",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "title": "Cijena kompromisa: Gubite sebe, a ne samo",
+      "body": "Kada pristanemo na manje u njezi, posljedično pristajemo na manje i u životu. To nije samo pitanje kože. To je pitanje integriteta, samopoštovanja i priznanja da zaslužujete izvanredno. Neka vaša koža odražava snagu koju nosite u sebi.",
+      "highlight": "kvalitet.",
+      "cta": "",
+      "layout": 3,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/04-WhatsApp_Image_2026-03-12_at_17.20.07__1_.jpg",
+      "imagePosition": "27% 30%"
+    },
+    {
+      "title": "Kruna nije naslijeđena.",
+      "body": "Ona se zaslužuje. Naš brend je nastao iz odluke: nikada ne napraviti kompromis između kvaliteta i profita. Između istine i popularnosti. Za nas, ljepota nije prolazan trend, već izjava. Izjava o snazi, o otporu koji vas je oblikovao.",
+      "highlight": "nije",
+      "cta": "",
+      "layout": 4,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+      "imagePosition": "50% 22%"
+    },
+    {
+      "title": "Luksuz koji se osjeća, ne objašnjava.",
+      "body": "Luksuz nije privilegija, već osjećaj. Elegancija je svakodnevna. Naša Krema za lice, sa peptidima i koloidnim zlatom, pretvara njegu u ritual. Za žene koje ne čekaju posebnu priliku. One su posebne, svaki dan, s namjerom.",
+      "highlight": "ne objašnjava",
+      "cta": "",
+      "layout": 5,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "title": "Spoj prirode i nauke: Alkemija koja djeluje.",
+      "body": "Ne biramo između tradicije i tehnologije. Spajamo drevnu mudrost sa najsavremenijim metodama. Rezultat je alkemija koja djeluje. Naši peptidi su nevidljivi arhitekti kože. Naša ružina voda je stara koliko i tradicija parfimera. Svaki sastojak nosi svoju priču.",
+      "highlight": "djeluje",
+      "cta": "",
+      "layout": 1,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "title": "Vaše lice, vaša priča, naši standardi.",
+      "body": "Svaka žena zaslužuje da nosi svoju krunu. Krunu koja govori o otpornosti, o pobjedama nad samom sobom, o istrajnosti. Maison de MS ne gradi brend radi titule, već radi standarda. Vaši standardi. Naši standardi. Savršen spoj.",
+      "highlight": "standardi",
+      "cta": "",
+      "layout": 3,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/03-WhatsApp_Image_2026-03-12_at_16.52.18.jpg",
+      "imagePosition": "50% 67%"
+    },
+    {
+      "title": "Izbor je jasan: Autentičnost ili izvinjenje?",
+      "body": "Vi ste žena koja zna što želi. Ne pristajete na manje. Ljepota koja dolazi iz snage traje duže od one koja dolazi iz konformizma. Odaberite put koji vas slavi, a ne onaj koji vas umanjuje.",
+      "highlight": "izvinjenje",
+      "cta": "",
+      "layout": 3,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/02-WhatsApp_Image_2026-03-12_at_16.52.18__1_.jpg",
+      "imagePosition": "50% 50%"
+    },
+    {
+      "title": "Vaša kruna čeka.",
+      "body": "Jeste li spremni da je nosite? Maison de MS je više od kozmetičkog brenda. To je putovanje u svijet gdje se susreću nauka, priroda i umjetnost življenja. Za sve koji biraju kvalitet, osjećaj i sofisticiranost u svakom dodiru.",
+      "highlight": "čeka",
+      "cta": "",
+      "layout": 4,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/05-WhatsApp_Image_2026-03-12_at_17.20.07__2_.jpg",
+      "imagePosition": "27% 25%"
+    },
+    {
+      "title": "Sačuvajte ovu poruku kao podsjetnik na Vašu snagu.",
+      "body": "Ili je pošaljite ženi koja vas inspiriše. Prepoznajete li ženu u svom životu koja nikada ne pristaje na kompromise? Koja je oličenje snage, inteligencije i nepokolebljive autentičnosti? Podijelite joj ovu poruku. Neka zna da nije sama. Njena kruna je vidljiva.",
+      "highlight": "Vašu",
+      "cta": "",
+      "layout": 5,
+      "image": "public/images/carousel-studio/2026-03-12T20-55-37-716Z/01-WhatsApp_Image_2026-03-12_at_16.51.16.jpg",
+      "imagePosition": "50% 50%"
+    }
+  ]
+}
