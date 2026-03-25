@@ -8,7 +8,7 @@ export const Home = () => {
         <>
             <Seo
                 title="Maison de MS | Haute Cosmétique Banja Luka"
-                description="Ultra-luksuzna njega kože prožeta 24k zlatom i rijetkim biljkama. Doživite alkemiju vječne blistavosti."
+                description="Ultra-luksuzna njega kože prožeta peptidnom tehnologijom i rijetkim botaničkim eliksirima. Doživite ritual vječne blistavosti."
                 path="/"
                 schemaJsonLd={{
                     "@context": "https://schema.org",

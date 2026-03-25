@@ -63,8 +63,8 @@ export const Hero: React.FC = () => {
         </h1>
 
         {/* Sub-headline */}
-        <p className="mt-10 md:mt-16 text-maison-cream/80 text-sm md:text-lg font-light tracking-wide max-w-lg leading-relaxed text-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-          Otključajte alkemiju vječnog sjaja uz 24-karatno koloidno zlato i rijetke alpske biljke.
+        <p className="mt-10 md:mt-16 text-maison-cream/80 text-sm md:text-lg font-light tracking-wide max-w-2xl leading-relaxed text-center opacity-0 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+          Ritual tihe elegancije i vrhunske nauke: doživite savršenu njegu prožetu botaničkim eliksirima.
         </p>
 
         {/* Buttons */}
